@@ -35,3 +35,9 @@ jobs:
           python -m unittest discover -s tests -p test_ports.py -v
           python -m unittest discover -s tests -p test_hermitian.py -v
           python -m unittest discover -s tests -p test_complete.py -v
+          python -m pip install ".[comparisons]"
+          python -m unittest discover -s tests -p test_six.py -v
+          python -m unittest discover -s tests -p test_recovery.py -v
+          python -m benchmarks.prediction --quick
+          python -m benchmarks.recovery
+          python -m benchmarks.fields

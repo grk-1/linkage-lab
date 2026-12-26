@@ -2,11 +2,11 @@ cff-version: 1.2.0
 message: "Please cite the software version used and identify the method and benchmark inputs."
 type: software
 title: "Linkage Lab"
-version: "0.5.0"
+version: "0.6.0"
 authors:
   - family-names: "Ercan"
     given-names: "Eren"
-abstract: "Sharp response bounds on symmetric systems, inverse spectral problems on weighted trees, polynomial certificates for marked responses, sampling on rigid chains and trees, constrained mechanics, planar rigidity, and signed tensor contractions."
+abstract: "Adaptive identification, minimax prediction of Stieltjes transforms, certified spectral recovery, rational first integral tests, inverse spectral problems on weighted trees, polynomial certificates for marked responses, sampling on rigid chains and trees, constrained mechanics, planar rigidity, and signed tensor contractions."
 keywords:
   - inverse problems
   - system identification

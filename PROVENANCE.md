@@ -1,6 +1,6 @@
 # Methods, dependencies and rights
 
-Linkage Lab 0.5.0 is a source distribution by Eren Ercan. No licence has been selected for the project code, examples or documentation. This package contains no grant of an open-source licence. Dependency licences apply to the respective upstream packages. No copying terms for Linkage Lab are implied by those licences.
+Linkage Lab 0.6.0 is a source distribution by Eren Ercan. No licence has been selected for the project code, examples or documentation. This package contains no grant of an open-source licence. Dependency licences apply to the respective upstream packages. No copying terms for Linkage Lab are implied by those licences.
 
 ## Dependencies
 
@@ -69,3 +69,21 @@ The measurements in [the comparison report](benchmarks/FRONTIER.md) are syntheti
 | [CVXPY](https://pypi.org/project/cvxpy/1.8.2/) | 1.8.2 | Model dual semidefinite problems | Apache-2.0 |
 | [Clarabel](https://pypi.org/project/clarabel/0.11.1/) | 0.11.1 | Interior-point search | Apache-2.0 |
 | [SCS](https://pypi.org/project/scs/3.4.0/) | 3.4.0 | Operator-splitting search | MIT |
+
+## Changes in 0.6.0
+
+The following unpublished works by Eren Ercan give the proofs. The package is independently usable without the manuscripts.
+
+* *Optimal identification of symmetric systems from individual real responses without derivatives* gives the skew form and the deterministic experiment in `adaptive.py`.
+* *Minimax prediction of matrix Stieltjes transforms and recovery from noisy spectral data* gives the minimax rules, mixed records, order formula and simultaneous realization. `minimax.py` implements full-reading design and finite adversaries. `mixed.py` handles rational conditioning. `multisweep.py` diagonalizes rational pencils at increasing precision. `schur.py` uses matrix Schur recursion. `recovery.py` uses rational simplex pivots, signed measures and Bernstein subdivision. See [Borwein, Erdélyi and Zhang](https://doi.org/10.1112/jlms/50.3.501) on rational Chebyshev systems, [Mattei, Milton and Putinar](https://arxiv.org/abs/2007.13964) on the mass problem and [Damanik, Pushnitski and Simon](https://arxiv.org/abs/0711.2703) on the matrix Schur algorithm.
+* *All rational first integrals of two hinged triangles in space and a classification of rotors on a moving axis* gives the inertia criteria in `rotors.py`.
+* *A rank criterion for rational integrability and degree bounds for exceptional parameters* gives the field certificate in `integrals.py`. For extactic methods and formal trajectory algorithms see [Bostan, Chèze, Cluzeau and Weil](https://arxiv.org/abs/1310.2778). The package implements the bounded-degree field test.
+
+The [new comparison scripts](benchmarks/PREDICTION.md) read the [Zachary network](https://networkx.org/documentation/stable/reference/generated/networkx.generators.social.karate_club_graph.html) and [Florentine families](https://networkx.org/documentation/stable/reference/generated/networkx.generators.social.florentine_families_graph.html) from NetworkX. The [digits sample](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html) is scikit-learn's bundled test split of the UCI Optical Recognition of Handwritten Digits dataset by E. Alpaydin and C. Kaynak. The repository contains generated comparisons without copies of the source datasets. Refer to upstream data attribution and use terms separately from package licences. The noisy comparison uses SciPy's HiGHS interface. The Loewner comparisons implement the pencil construction directly. All additional packages below are optional.
+
+| Package | Version tested | Purpose | Upstream terms |
+|---|---|---|---|
+| [mpmath](https://pypi.org/project/mpmath/1.3.0/) | 1.3.0 | Variable precision | BSD 3-Clause |
+| [SymPy](https://pypi.org/project/sympy/1.14.0/) | 1.14.0 | Rational expressions and resultants | BSD 3-Clause |
+| [NetworkX](https://pypi.org/project/networkx/3.7/) | 3.7 | Empirical graph inputs | BSD 3-Clause |
+| [scikit-learn](https://pypi.org/project/scikit-learn/1.8.0/) | 1.8.0 | Digits input | BSD 3-Clause |

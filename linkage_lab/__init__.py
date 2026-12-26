@@ -33,7 +33,7 @@ from .tomography import infer_reduced
 __all__ += ["infer_reduced"]
 from .sweep import sweep, recover_sweep, compliance
 __all__ += ["sweep", "recover_sweep", "compliance"]
-__version__ = "0.5.0"
+__version__ = "0.6.0"
 from .branches import BranchSampler
 from .constraints import Constraints
 from .words import WordLaw
@@ -74,3 +74,23 @@ from .directional import DirectionalReadings
 __all__ += ["DirectionalReadings"]
 from .directional import DesignAudit
 __all__ += ["DesignAudit"]
+from .adaptive import AdaptiveReadings, Reading
+__all__ += ["AdaptiveReadings", "Reading"]
+from .mixed import MixedBounds
+__all__ += ["MixedBounds"]
+from .minimax import RelativePredictor, relative_radius, optimal_shifts, ShiftDesign
+__all__ += ["RelativePredictor", "relative_radius", "optimal_shifts", "ShiftDesign"]
+from .minimax import extremal_pair
+__all__ += ["extremal_pair"]
+from .integrals import integral_test, IntegralTest
+__all__ += ["integral_test", "IntegralTest"]
+from .rotors import rotor_test, RotorDecision
+__all__ += ["rotor_test", "RotorDecision"]
+from .mixed import harmonic_model
+__all__ += ["harmonic_model"]
+from .multisweep import compile_sweep
+__all__ += ["compile_sweep"]
+from .schur import SchurSweep
+__all__ += ["SchurSweep"]
+from .recovery import SpectralRecovery, RecoveryCertificate
+__all__ += ["SpectralRecovery", "RecoveryCertificate"]

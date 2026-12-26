@@ -2,7 +2,9 @@
 
 Linkage Lab recovers mechanical trees from boundary data, proves when two models have identical responses and draws independent equilibrium states of rigid rods. It computes discrete spectra and sensor visibility, transports variations on constrained systems and tests planar rigidity. For signed tensor networks it bounds absolute sums, compares latent models on different trees and samples the original distribution.
 
-**Eren Ercan · version 0.5.0 · Python ≥ 3.10 · NumPy ≥ 1.23**
+**Eren Ercan · version 0.6.0 · Python ≥ 3.10 · NumPy ≥ 1.23**
+
+[Choose the next measurement or predict a whole interval](docs/identification.md) using individual real responses, full matrices, or mixed spectral data. [Certify an estimator under measurement error](docs/recovery.md) with a uniform upper bound and two indistinguishable spectra. The [matched comparisons](benchmarks/PREDICTION.md) include empirical Laplacians, an image Gram matrix, HiGHS, two Loewner fits and state Galerkin. The same release includes spatial inertia tests and degree-bounded certificates for rational first integrals.
 
 For systems with a known spectral band and input Gram matrix, [recover the response or construct the extremal alternatives](docs/ports.md). This works for symmetric operators of unknown size, including systems with no tree structure. [Test the methods](benchmarks/FRONTIER.md) on a 65,536-state model, a 4,612-degree-of-freedom mechanism and conditional sums over signed trees.
 
@@ -27,6 +29,10 @@ With NumPy installed, `python -m linkage_lab` runs from the checkout. Every CLI 
 
 | Question | Start with | Assumptions |
 |---|---|---|
+| Can I identify without slopes or a known order? | [AdaptiveReadings](docs/identification.md) | Known input Gram, rational record, distinct shifts |
+| What can noisy measurements prove? | [SpectralRecovery](docs/recovery.md) | Positive measure, rational signal and error ratios, known spectral set |
+| What should I predict with full or mixed readings? | [MixedBounds, RelativePredictor and SchurSweep](docs/identification.md) | Use the half-line rule when the spectral upper bound is unknown |
+| Does a rational field have additional integrals? | [integral_test and rotor_test](docs/recovery.md) | Degree-bounded test or specific inertia criteria |
 | Which input should I probe next? | [ProbeBounds, DirectionalReadings, DesignAudit, HermitianProbes and PortRegion](docs/ports.md) | Known band and normalization, directional output with or without slope, full values, upper half-plane probes for Hermitian systems |
 | Can I advance a whole branching rotation system in one step? | [HingeTree](docs/extension.md) | Equal charged pair sums per frame for the closed form |
 | What does a missing matching change? | [complete_profile, dense_profile and separated_profile](docs/extension.md) | Pinned, zero field, dense graph |
@@ -96,4 +102,4 @@ The flagship continuation and SciPy comparisons require the optional dependencie
 
 ## Citation and terms
 
-Cite Eren Ercan, *Linkage Lab*, version 0.5.0, computer software, 2026. Include the method, input, version and seed used in an experiment. [CITATION.cff](CITATION.cff) contains the machine-readable record. [Provenance](PROVENANCE.md) lists the mathematical sources and dependency terms. No project licence has been selected. No public release identifier has been assigned.
+Cite Eren Ercan, *Linkage Lab*, version 0.6.0, computer software, 2026. Include the method, input, version and seed used in an experiment. [CITATION.cff](CITATION.cff) contains the machine-readable record. [Provenance](PROVENANCE.md) lists the mathematical sources and dependency terms. No project licence has been selected. No public release identifier has been assigned.

@@ -1,0 +1,49 @@
+{
+  "henon_heiles": {
+    "dimension": 4,
+    "degree": 11,
+    "columns": 1365,
+    "jet_rank": 870,
+    "relation_rank": 495,
+    "prime": 1000003,
+    "point": [
+      1,
+      2,
+      4,
+      3
+    ],
+    "certified": true
+  },
+  "triangles": {
+    "dimension": 5,
+    "degree": 8,
+    "columns": 1287,
+    "jet_rank": 805,
+    "relation_rank": 482,
+    "prime": 1000003,
+    "point": [
+      1,
+      2,
+      4,
+      3,
+      5
+    ],
+    "certified": true
+  },
+  "nonprincipal": {
+    "dimension": 5,
+    "degree": 8,
+    "columns": 1287,
+    "jet_rank": 805,
+    "relation_rank": 482,
+    "prime": 1000003,
+    "point": [
+      1,
+      2,
+      4,
+      3,
+      5
+    ],
+    "certified": true
+  }
+}

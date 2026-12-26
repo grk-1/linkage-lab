@@ -5,7 +5,7 @@ A record (s,v,y,h) means R(s)v=y and -v.T R'(s) v=h. The Hermite
 constructor needs distinct shifts. Full readings do not need slopes.
 """
 from fractions import Fraction as Q
-from math import lcm, prod
+from math import gcd, lcm, prod
 import numpy as np
 
 
@@ -37,9 +37,42 @@ def _pivots(a, name):
     n = len(a)
     if a.shape != (n, n) or np.any(a != a.T):
         raise ValueError(f"{name} must be symmetric")
-    # Common scaling followed by fraction-free symmetric elimination.
-    scale = lcm(*(x.denominator for x in a.flat))
-    c = [[x.numerator*(scale//x.denominator) for x in row] for row in a]
+    # A long denominator confined to one reading should not inflate all
+    # previous minors. Clear by positive diagonal congruence, in order.
+    common = lcm(*(x.denominator for x in a.flat))
+    if common.bit_length() > 768:
+        try:
+            from flint import fmpq
+        except ImportError:
+            pass
+        else:
+            # Entrywise cancellation avoids powers of the global denominator
+            # for long transcripts with unrelated, high-degree poles.
+            c = [[fmpq(x.numerator, x.denominator) for x in row] for row in a]
+            basis = []
+            for i in range(n):
+                t = c[i][i]
+                if t < 0 or (not t and any(c[i][i:])):
+                    raise ValueError(f"{name} fails positive semidefiniteness")
+                if t:
+                    basis.append(i)
+                    for j in range(i+1, n):
+                        if c[i][j]:
+                            f = c[i][j]/t
+                            for k in range(j, n):
+                                c[j][k] -= f*c[i][k]
+            return basis
+    if common.bit_length() > 384:
+        scales = []
+        for i, row in enumerate(a):
+            d = row[i].denominator
+            for x, u in zip(row, scales):
+                d = lcm(d, x.denominator//gcd(x.denominator, u))
+            scales.append(d)
+        c = [[x.numerator*(scales[i]*scales[j]//x.denominator)
+              for j, x in enumerate(row)] for i, row in enumerate(a)]
+    else:
+        c = [[x.numerator*(common//x.denominator) for x in row] for row in a]
     basis, prev = [], 1
     for i in range(n):
         t = c[i][i]

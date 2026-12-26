@@ -1,0 +1,128 @@
+{
+  "environment": [
+    "3.12.16",
+    "2.3.5",
+    "1.17.0",
+    "3.7",
+    "1.8.0"
+  ],
+  "digits": {
+    "states": 64,
+    "p": 4,
+    "readings": 8,
+    "upper": 6829516.0,
+    "design_bracket": [
+      0.0025619480580938514,
+      0.002561948058093865
+    ],
+    "optimal": {
+      "grid_radius": 0.0025619480580938666,
+      "grid_relative": 0.002444732895593488,
+      "loewner": 0.00010843865560137733,
+      "loewner_order": 16,
+      "shifted_loewner": 7.254098786383192e-05,
+      "shifted_order": 16,
+      "galerkin": 8.909979305476152e-09,
+      "state_basis": 32,
+      "max_l1": 4.829954996950768
+    },
+    "geometric": {
+      "grid_radius": 0.015436048653826282,
+      "grid_relative": 0.009719934358500425,
+      "loewner": 0.0002153028855083761,
+      "loewner_order": 16,
+      "shifted_loewner": 0.0005052734656440711,
+      "shifted_order": 16,
+      "galerkin": 2.501506676259179e-07,
+      "state_basis": 32,
+      "max_l1": 54.293891869634436
+    }
+  },
+  "karate": {
+    "states": 34,
+    "p": 4,
+    "readings": 8,
+    "upper": 96.0,
+    "design_bracket": [
+      0.0025619480580938514,
+      0.002561948058093865
+    ],
+    "optimal": {
+      "grid_radius": 0.0025619480580938666,
+      "grid_relative": 0.0025573733693550265,
+      "loewner": 0.00027465064924857855,
+      "loewner_order": 15,
+      "shifted_loewner": 1.4136991585595348e-05,
+      "shifted_order": 16,
+      "galerkin": 3.895523848745055e-10,
+      "state_basis": 31,
+      "max_l1": 4.829954996950768
+    },
+    "geometric": {
+      "grid_radius": 0.015436048653826282,
+      "grid_relative": 0.01533939533853972,
+      "loewner": 1.585093977831809e-05,
+      "loewner_order": 16,
+      "shifted_loewner": 6.029392775030941e-06,
+      "shifted_order": 16,
+      "galerkin": 1.1531558693252053e-12,
+      "state_basis": 32,
+      "max_l1": 54.293891869634436
+    }
+  },
+  "families": {
+    "order": 15,
+    "block_depth": 5,
+    "solves": 27,
+    "p": 4,
+    "seconds": 1.474403254003846,
+    "oracle_seconds": 0.07178447899786988,
+    "full_rhs": 40,
+    "generic_seconds": 1.1282578870013822,
+    "generic_identified": true
+  },
+  "conditioning": [
+    {
+      "full": 2,
+      "probes": 3,
+      "order": 11,
+      "endpoints": [
+        11,
+        11
+      ],
+      "conditional_relative": 0.13654472419926392,
+      "arithmetic_midpoint": 0.07783028910098937
+    },
+    {
+      "full": 3,
+      "probes": 3,
+      "order": 11,
+      "endpoints": [
+        11,
+        15
+      ],
+      "conditional_relative": 0.038469384019384725,
+      "arithmetic_midpoint": 0.01581011043855192
+    },
+    {
+      "full": 4,
+      "probes": 3,
+      "order": 15,
+      "endpoints": [
+        15,
+        15
+      ],
+      "conditional_relative": 0.02254410584232586,
+      "arithmetic_midpoint": 0.010220244429544651
+    }
+  ],
+  "karate_identification": {
+    "order": 34,
+    "block_depth": 9,
+    "solves": 65,
+    "p": 4,
+    "seconds": 74.0048261769989,
+    "oracle_seconds": 0.4630859440221684,
+    "full_rhs": 72
+  }
+}
