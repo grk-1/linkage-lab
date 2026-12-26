@@ -4,9 +4,9 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "linkage-lab"
-version = "0.3.0"
+version = "0.4.0"
 authors = [{name="Eren Ercan"}]
-description = "Inverse problems on trees, spectral certificates and equilibrium mechanics"
+description = "Inverse problems on trees, equilibrium mechanics and signed tensor contractions"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.23"]

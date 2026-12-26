@@ -5,11 +5,11 @@ from .planar import planar, verify_planar
 from .spectra import tree_spectrum, box, fourbars
 from .gram import Pinned, chain, center
 __all__ = ["mate", "planar", "verify_planar", "tree_spectrum", "box", "reconstruct", "terminals", "operators", "Pinned", "chain", "center"]
-from .surface import surfaces, verify_surfaces
+from .surface import surfaces, verify_surfaces, short_sheet
 from .synthesis import design, synthesize
 from .response import moments, compare
 from .equilibrium import equilibrium, liouville, deficit, dimension
-__all__ += ["fourbars", "surfaces", "verify_surfaces", "design", "synthesize", "moments",
+__all__ += ["fourbars", "surfaces", "verify_surfaces", "short_sheet", "design", "synthesize", "moments",
             "compare", "equilibrium", "liouville", "deficit", "dimension"]
 
 from .unit import unit_design, unit_choices
@@ -31,6 +31,24 @@ from .volume import volume_bounds
 __all__ += ["volume_bounds"]
 from .tomography import infer_reduced
 __all__ += ["infer_reduced"]
-from .sweep import sweep, recover_sweep
-__all__ += ["sweep", "recover_sweep"]
-__version__ = "0.3.0"
+from .sweep import sweep, recover_sweep, compliance
+__all__ += ["sweep", "recover_sweep", "compliance"]
+__version__ = "0.4.0"
+from .branches import BranchSampler
+from .constraints import Constraints
+from .words import WordLaw
+from .inertia import TreeModes
+__all__ += ["BranchSampler", "Constraints", "TreeModes", "WordLaw"]
+from .profile import GramProfile, tree_profile
+__all__ += ["GramProfile", "tree_profile"]
+from .laurent import poisson
+__all__ += ["poisson"]
+
+from .tensors import TensorLaw
+__all__ += ["TensorLaw"]
+from .alignment import align_trees
+__all__ += ["align_trees"]
+from .sweep import longer_path
+__all__ += ["longer_path"]
+from .path import path_readings, recover_path
+__all__ += ["path_readings", "recover_path"]

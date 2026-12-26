@@ -1,6 +1,6 @@
 # Reproduction
 
-The repository ships no installed environments or binary dependencies. Python 3.10+ and NumPy 1.23+ are sufficient for the package, the standard tests and all examples. Use a Python and NumPy combination available on your platform. The full reference suite also uses SciPy. Run commands from the source root.
+The repository ships no installed environments or binary dependencies. Python 3.10+ and NumPy 1.23+ are sufficient for the package, all core tests and the study, fieldwork and topology examples. The continuation test is skipped when SciPy is absent. Use a Python and NumPy combination available on your platform. Complex-time continuation, the seven research cases and the full reference suite also use SciPy. Run commands from the source root.
 
 ```sh
 python -m venv .venv
@@ -16,6 +16,11 @@ For the measured comparison environment use Python 3.12, install `requirements-b
 ```sh
 python -m pip install -r requirements-benchmark.txt
 python -m pip install .
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
+python -m examples.flagships > local-flagships.json
+python -m benchmarks.advances > local-advances.json
+python -m benchmarks.paths > paths.json
+python -m benchmarks.topology > local-topology.json
 python -m benchmarks.run --quick
 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m benchmarks.run > local-run.json
 python -m benchmarks.run --only shift
@@ -23,6 +28,8 @@ python -m benchmarks.particles > local-particles.json
 ```
 
 Use `--only` with `inverse`, `blocks`, `shift`, `certification`, `sampling`, `hub` or `dynamics`. Every method constructs its input from the script. Seeds are fixed. The script writes progress to standard error and the report to standard output. Compare rational decisions and recovered labels exactly. Use tolerances for floating-point calculations, and compare sampling estimates relative to Monte Carlo uncertainty. The large benchmarks are separate from the unit tests. They allocate several large sparse arrays and include a dense optimizer on 1,023 vertices. See [methods](../benchmarks/METHODS.md).
+
+See [research cases](flagships.md) for seeds, hypotheses, units, matched references and observed errors. The earlier 0.3.0 data files retain their original measurements.
 
 ## Installed package check
 

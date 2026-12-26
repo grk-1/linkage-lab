@@ -1,0 +1,110 @@
+{
+  "two_end": [
+    {
+      "masses": 8,
+      "shifts": 7,
+      "times": [
+        0.0019333540003572125,
+        0.0017685599996184465,
+        0.0018128150004486088
+      ],
+      "all_replayed": true,
+      "largest_denominator": 75
+    },
+    {
+      "masses": 33,
+      "shifts": 32,
+      "times": [
+        0.03901406200020574,
+        0.02793871600079001,
+        0.027941809999902034
+      ],
+      "all_replayed": true,
+      "largest_denominator": 473
+    },
+    {
+      "masses": 64,
+      "shifts": 63,
+      "times": [
+        0.11459518900301191,
+        0.15213953499915078,
+        0.13394587199945818
+      ],
+      "all_replayed": true,
+      "largest_denominator": 1048
+    },
+    {
+      "masses": 129,
+      "shifts": 128,
+      "times": [
+        0.609010201998899,
+        0.6127120470009686,
+        0.5154647580020537
+      ],
+      "all_replayed": true,
+      "largest_denominator": 2382
+    }
+  ],
+  "one_end": [
+    {
+      "masses": 6,
+      "same_end_mass": false,
+      "shifts": 12,
+      "seconds": 0.003599261002818821,
+      "competitor": 7,
+      "all_replayed": true,
+      "different_at_next": true,
+      "largest_denominator": 1534
+    },
+    {
+      "masses": 6,
+      "same_end_mass": true,
+      "shifts": 11,
+      "seconds": 0.0027558830006455537,
+      "competitor": 7,
+      "all_replayed": true,
+      "different_at_next": true,
+      "largest_denominator": 1272
+    },
+    {
+      "masses": 12,
+      "same_end_mass": false,
+      "shifts": 24,
+      "seconds": 0.09013982000033138,
+      "competitor": 13,
+      "all_replayed": true,
+      "different_at_next": true,
+      "largest_denominator": 7654
+    },
+    {
+      "masses": 12,
+      "same_end_mass": true,
+      "shifts": 23,
+      "seconds": 0.07241443400198477,
+      "competitor": 13,
+      "all_replayed": true,
+      "different_at_next": true,
+      "largest_denominator": 6829
+    },
+    {
+      "masses": 24,
+      "same_end_mass": false,
+      "shifts": 48,
+      "seconds": 6.643541124001786,
+      "competitor": 25,
+      "all_replayed": true,
+      "different_at_next": true,
+      "largest_denominator": 35943
+    },
+    {
+      "masses": 24,
+      "same_end_mass": true,
+      "shifts": 47,
+      "seconds": 6.258289378001791,
+      "competitor": 25,
+      "all_replayed": true,
+      "different_at_next": true,
+      "largest_denominator": 34334
+    }
+  ]
+}

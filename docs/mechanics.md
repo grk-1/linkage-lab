@@ -16,6 +16,8 @@ Only endpoint inverse entries and a squared corner entry are propagated. The cod
 
 ## Arbitrary pinned trees
 
+For indefinite rejection costs on the global proposal, use the [local sampler](algorithms.md) in dimensions two through four. This also supports a finite root mass. The global and second-moment methods below retain their higher-dimensional scope.
+
 ```python
 from fractions import Fraction
 import numpy as np

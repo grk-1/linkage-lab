@@ -1,6 +1,6 @@
 # Methods, dependencies and rights
 
-Linkage Lab 0.3.0 is a source distribution by Eren Ercan. No licence has been selected for the project code, examples or documentation. This package contains no grant of an open-source licence. Dependency licences apply to the respective upstream packages. No copying terms for Linkage Lab are implied by those licences.
+Linkage Lab 0.4.0 is a source distribution by Eren Ercan. No licence has been selected for the project code, examples or documentation. This package contains no grant of an open-source licence. Dependency licences apply to the respective upstream packages. No copying terms for Linkage Lab are implied by those licences.
 
 ## Dependencies
 
@@ -8,7 +8,7 @@ Linkage Lab 0.3.0 is a source distribution by Eren Ercan. No licence has been se
 |---|---|---|
 | Interpreter and standard library | Python ≥ 3.10 | [PSF and incorporated notices](https://docs.python.org/3/license.html) |
 | Numerical linear algebra and random sampling | NumPy ≥ 1.23 | [BSD 3-Clause and package notices](https://numpy.org/doc/stable/license.html) |
-| Optional comparison solvers | SciPy ≥ 1.10 | [BSD 3-Clause and bundled notices](https://github.com/scipy/scipy/blob/main/LICENSE.txt) |
+| Optional continuation and comparison solvers | SciPy ≥ 1.10 | [BSD 3-Clause and bundled notices](https://github.com/scipy/scipy/blob/main/LICENSE.txt) |
 | Build backend | setuptools ≥ 65 | [MIT](https://github.com/pypa/setuptools/blob/main/LICENSE) |
 | Installation and local wheel checks | pip and wheel | [pip MIT](https://github.com/pypa/pip/blob/main/LICENSE.txt), [wheel MIT](https://github.com/pypa/wheel/blob/main/LICENSE.txt) |
 
@@ -39,3 +39,14 @@ Two separate mathematical notes by Eren Ercan accompany the software. The follow
 * *Independent equilibrium sampling of rigid chains and trees*. `ensemble.py` implements the balanced sampler, assignment expansion and mixture correction. `volume.py` implements the two-copy moment calculation. `cartesian.py` uses elimination at joints or tridiagonal cyclic reduction to solve constrained projections. The mass determinant is classical, see [Fixman](https://doi.org/10.1073/pnas.71.8.3050). The importance reference follows the direction-weighting method of [Waters and Kim](https://doi.org/10.1103/PhysRevE.92.013308), with heterogeneous masses. The time step follows Andersen as cited above.
 
 The methods guides state input conventions and the derivations needed to reproduce the computations. No claim of priority for standard elimination, interpolation, spherical sampling or graph algorithms is intended.
+
+## Changes in 0.4.0
+
+The new algorithms and implementations are part of Linkage Lab. The manuscripts named here are unpublished. The public candidate contains the software, guides and computational evidence. The author's manuscripts and prior editions are maintained separately.
+
+* Eren Ercan, *Independent sampling of rigid trees and absolute powers of signed tensor networks*. The local exterior products, rejection counts and pilot construction are in `branches.py`. `words.py` and `tensors.py` implement rational absolute sums and draws, and `alignment.py` computes simultaneous ranks and converts different tree representations. The signed calculation uses the bilinear composition argument of [Bhattacharyya, Cormode, Fu and Meel](https://arxiv.org/abs/2609.18707), and is closely related to [Fu's deterministic zonotope compression](https://arxiv.org/abs/2609.24235). Hierarchical representation goes back to [Hackbusch and Kühn](https://doi.org/10.1007/s00041-009-9094-9). The software implements the absolute first power for signed rational inputs and arbitrary positive powers for the continuous rigid-tree sampler. It does not implement the general sphere quadrature proof.
+* Eren Ercan, *The cubic variance on Gram sections and its sharp range on weighted trees*. `profile.py` uses normal-space contractions and a tree optimization of incident edge assignments. The derivation concerns the comparison statistic in the earlier Gram manuscript. Gaussian prediction and the finite coefficient are separate outputs.
+* `constraints.py` differentiates the converged RATTLE equations and optionally calls the installed SciPy `solve_ivp` DOP853 solver along complex paths. `surface.py` evaluates the scaled null-coordinate chart. `laurent.py` uses the Poisson derivation formula. `inertia.py` uses congruence and a separate recurrence for invisible eigenspaces. The path solver in `sweep.py` uses Stieltjes divided differences, continued fractions and rational validation. The interpolation reference retains the earlier release's repeated elimination. Derivations and parameter conventions are in [the algorithm guide](docs/algorithms.md).
+* [The seven research cases](docs/flagships.md) use the author's mathematical examples, including the four incidence lists from the original short-bar calculations and the interchangeable tree limbs. All numerical output files are generated by the adjacent Python scripts. The recorded times describe the worker used for these runs. The comparison against ARPACK uses SciPy's installed `eigsh` interface. No third-party solver source, paper files, measured data or private history are included.
+
+* Eren Ercan, *Sharp numbers of resolvent shifts for chains of unknown length*. The two-end interpolation and replay in `path.py`, and the construction of positive longer paths in `sweep.py`, use the arguments in this manuscript. For background see [Teschl](https://www.mat.univie.ac.at/~gerald/ftp/book-jac/) on Jacobi inverse theory and [del Rio and Kudryavtsev](https://doi.org/10.1088/0266-5611/28/5/055007) on finite mass–spring inverse problems. [The guide](docs/paths.md) gives both parameter orders and scale conventions.

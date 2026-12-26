@@ -56,6 +56,9 @@ def main():
         run("infer_reduced", dict(static=[[1, 1], [1, 2]],
                                    shifted=[[.4, .2], [.2, .6]], shift=1.))
 
+        assert run("tree_profile", dict(parents=[0, 1, 1], dimension=10, rational=True))["overlap"] == "5/4"
+        assert run("compliance", dict(shifts=[0, 1], values=[1, "1/2"], end_mass=1))["unconditional"]
+
         docs = [*ROOT.glob("*.md"), *ROOT.glob("docs/*.md"), *ROOT.glob("benchmarks/*.md")]
         count = 0
         for file in docs:

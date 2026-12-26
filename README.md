@@ -1,8 +1,10 @@
 # Linkage Lab
 
-Linkage Lab recovers mechanical trees from boundary data, proves when two models have identical responses and draws independent equilibrium states of rigid rods. It also includes discrete spectra, sensor design, planar rigidity certificates and two formulations of constrained dynamics.
+Linkage Lab recovers mechanical trees from boundary data, proves when two models have identical responses and draws independent equilibrium states of rigid rods. It computes discrete spectra and sensor visibility, transports variations on constrained systems and tests planar rigidity. For signed tensor networks it bounds absolute sums, compares latent models on different trees and samples the original distribution.
 
-**Eren Ercan · version 0.3.0 · Python ≥ 3.10 · NumPy ≥ 1.23**
+**Eren Ercan · version 0.4.0 · Python ≥ 3.10 · NumPy ≥ 1.23**
+
+The [seven research cases](docs/flagships.md) include the component exception of two coupled four-bars, complex continuation of a spatial hinge, the Lehmer multiplier and an all-frequency identity on 2,193 moving vertices. The [new comparisons](benchmarks/advances.json) include 128 independent configurations of 2,046 rods, a 256-edge inverse problem and a distribution on $2^{160}$ records. These are reproducible mathematical examples, with exact decisions and floating diagnostics identified separately.
 
 ## Start here
 
@@ -20,6 +22,13 @@ With NumPy installed, `python -m linkage_lab` runs from the checkout. Every CLI 
 
 | Question | Start with | Assumptions |
 |---|---|---|
+| How can I sample a branching mechanism with extreme masses? | [BranchSampler](docs/algorithms.md) | Pinned or free, zero field, 2D to 4D |
+| Can I count invisible modes or enclose a multiplier? | [TreeModes](docs/algorithms.md) | Rational weights, constant centre tensions |
+| Is a hidden longer chain compatible with the same data? | [recover_path, path_readings, longer_path](docs/paths.md) | Either both normalized ends or physical single-tip compliance |
+| How do I recover a clamped chain from tip deflection? | [compliance](docs/algorithms.md) | Distinct nonnegative shifts, optional known end mass |
+| Can I differentiate a step or continue in complex time? | [Constraints, short_sheet, poisson](docs/algorithms.md) | Regular chart, SciPy for complex integration |
+| How does mass affect the Gaussian comparison? | [GramProfile, tree_profile](docs/algorithms.md) | Full-rank pinned section, closed form in zero field on trees |
+| Can I compare two latent trees or sample rare disagreements? | [WordLaw, TensorLaw, align_trees](docs/contractions.md) | Finite rational inputs, bounded width for polynomial cost |
 | Which single-vertex measurements determine an operator? | [moment_plan, recover_diagonal, recover_blocks](docs/inverse.md) | Known rooted shape, fixed signs or symmetric positive definite bonds |
 | How many joints lie on the hidden paths? | [sweep, recover_sweep](docs/inverse.md) | Root and all tips, depth-first order, rational transformed data |
 | Can two full measurements locate every branch? | [infer_reduced, enclose_shift](docs/inverse.md) | No unobserved degree-two joints, static and one positive shift |
@@ -66,12 +75,16 @@ The position density includes the square root of the constraint determinant. Con
 
 ```sh
 python -m pip install ".[bench]"
+python -m examples.flagships > flagships.json
+python -m benchmarks.advances --quick
+python -m benchmarks.topology --quick
+python -m benchmarks.paths --quick
 python -m benchmarks.run --quick
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -m benchmarks.run > run.json
 ```
 
-The comparisons require SciPy. No network is used during execution. See [reproduction and testing](docs/reproduce.md) for the pinned environment, portable installation checks and more examples.
+The flagship continuation and SciPy comparisons require the optional dependencies. The topology comparison runs with NumPy alone. No network is used during execution. See [reproduction and testing](docs/reproduce.md) for the pinned environment, portable installation checks and more examples.
 
 ## Citation and terms
 
-Cite Eren Ercan, *Linkage Lab*, version 0.3.0, computer software, 2026. Include the method, input, version and seed used in an experiment. [CITATION.cff](CITATION.cff) contains the machine-readable record. [Provenance](PROVENANCE.md) lists the mathematical sources and dependency terms. No project licence has been selected. No public release identifier has been assigned.
+Cite Eren Ercan, *Linkage Lab*, version 0.4.0, computer software, 2026. Include the method, input, version and seed used in an experiment. [CITATION.cff](CITATION.cff) contains the machine-readable record. [Provenance](PROVENANCE.md) lists the mathematical sources and dependency terms. No project licence has been selected. No public release identifier has been assigned.

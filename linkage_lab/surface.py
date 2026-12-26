@@ -120,6 +120,7 @@ def _generate(n, edges, report, replay=None):
 
 def surfaces(n, edges, fixed):
     """Rank proof plus one pair of trees per multiply grounded two-DOF component."""
+    edges = [tuple(e) for e in edges]
     graph = planar(n, edges, fixed)
     return dict(graph=graph, witnesses=_generate(n, edges, graph))
 
@@ -127,6 +128,7 @@ def surfaces(n, edges, fixed):
 def verify_surfaces(n, edges, fixed, result):
     """Replay ranks, check both trees and recompute the short-bar order."""
     try:
+        edges = [tuple(e) for e in edges]
         g = result["graph"]
         if not verify_planar(n, edges, fixed, g):
             return False
@@ -135,3 +137,100 @@ def verify_surfaces(n, edges, fixed, result):
     except (ValueError, IndexError, TypeError, KeyError, StopIteration, AttributeError):
         return False
 
+
+
+def short_sheet(witness, pins, root, parameter=0, coefficients=None, *,
+                steps=8, tol=2e-12, iterations=20):
+    """Continue the two-tree chart from zero in scaled null coordinates.
+
+    Use a verified witness, pins={label: (p_plus,p_minus)}, root=(X,kappa).
+    For a real pin at (x,y), use (x+iy,x-iy). Returned derivatives are with
+    respect to X and kappa. Equations are tested before adding to the base
+    positions, since adding tiny offsets can round them away.
+    """
+    import numpy as np
+    edges = [tuple(e) for e in witness["basis"]]
+    r, colors, n = witness["root"], witness["colors"], len(edges)
+    vertices = set(x for e in edges for x in e)-set(pins)
+    if (not n or not vertices or type(steps) is not int or steps < 1 or
+            type(iterations) is not int or iterations < 1 or not 0 < tol < .1):
+        raise ValueError("Check chart, step count and tolerance")
+    if _record(vertices, set(pins), edges, r, colors) != witness:
+        raise ValueError("Invalid two-tree witness")
+    X, K = root
+    t = complex(parameter)
+    b = np.ones(n, complex) if coefficients is None else np.asarray(coefficients, complex)
+    if (b.shape != (n,) or not np.all(np.abs(b) > 0) or not np.isfinite(b).all() or
+            not np.isfinite([X, K, t]).all()):
+        raise ValueError("Check coordinates and nonzero bar coefficients")
+    rank = 1+np.argsort(witness["order"])
+    other = np.array(witness["squared_length_exponents"])-rank
+    # Orient the trees away from r and from the contracted ground.
+    paths, base, deriv = {}, {}, {}
+    orientation = [None]*n
+    for c in (0, 1):
+        G = {}
+        for j, (a, d) in enumerate(edges):
+            if colors[j] == c:
+                G.setdefault(a, []).append((d, j))
+                G.setdefault(d, []).append((a, j))
+        queue = [r] if c == 0 else list(pins)
+        for a in queue:
+            paths[c, a] = np.zeros(n)
+            base[c, a] = pins[a][c] if c else X
+            deriv[c, a] = np.zeros(2) if c else np.array([1., 0.])
+        for a in queue:
+            for d, j in G.get(a, []):
+                if (c, d) in paths:
+                    continue
+                queue.append(d)
+                paths[c, d] = paths[c, a].copy()
+                paths[c, d][j] = 1
+                base[c, d] = base[c, a]
+                deriv[c, d] = deriv[c, a]
+                orientation[j] = (a, d)
+    base[1, r], paths[1, r], deriv[1, r] = K, np.zeros(n), np.array([0., 1.])
+    for a in pins:
+        base[0, a], paths[0, a], deriv[0, a] = pins[a][0], np.zeros(n), np.zeros(2)
+    A = np.empty((n, n))
+    c0, dc = np.zeros(n, complex), np.zeros((n, 2))
+    for j, (a, d) in enumerate(orientation):
+        c = 1-colors[j]
+        A[j] = paths[c, d]-paths[c, a]
+        c0[j] = base[c, d]-base[c, a]
+        dc[j] = deriv[c, d]-deriv[c, a]
+    if (not np.isfinite(c0).all() or np.any(c0[other == 0] == 0)
+            or np.any(c0[other != 0] != 0)):
+        raise ValueError("Degenerate chart or conflicting anchors")
+    powers = np.where(A != 0, rank[None, :]-other[:, None], 0)
+    if powers.min() < 0:
+        raise ValueError("Inconsistent exponents")
+    h = np.zeros(n, complex)
+    initial = A*(powers == 0)
+    for i in witness["order"]:
+        h[i] = b[i]/(c0[i]+initial[i]@h)
+    for z in np.linspace(0j, t, steps+1) if t else [0j]:
+        T = A*(z**powers)
+        for _ in range(iterations):
+            y = c0+T@h
+            f = y*h-b
+            J = np.diag(y)+h[:, None]*T
+            error = float(np.max(abs(f/b)))
+            if error <= tol:
+                break
+            h -= np.linalg.solve(J, f)
+        else:
+            raise ArithmeticError("Continuation failed. Refine the path or reduce the parameter.")
+    dh = np.linalg.solve(J, -h[:, None]*dc)
+    verts = sorted(vertices)
+    x = np.empty((len(verts), 2), complex)
+    dx = np.empty((len(verts), 2, 2), complex)
+    correction = np.empty_like(dx)
+    for i, v in enumerate(verts):
+        for c in (0, 1):
+            p = paths[c, v]*(t**rank)
+            x[i, c] = base[c, v]+p@h
+            correction[i, c] = p@dh
+            dx[i, c] = deriv[c, v]+correction[i, c]
+    return dict(derivative_correction=correction, vertices=verts, null_coordinates=x, derivatives=dx, scaled=h,
+                scaled_derivatives=dh, relative_residual=error, orientation=orientation)

@@ -3,7 +3,7 @@ import argparse
 import json
 import sys
 import numpy as np
-from . import (certify, verify_certificate, sweep, recover_sweep, channels, recover_shift,
+from . import (certify, verify_certificate, tree_profile, compliance, sweep, recover_sweep, channels, recover_shift,
                infer_reduced, volume_bounds, leaf_moments, moment_plan, recover_diagonal,
                enclose_shift, distance_tree, mate, planar, verify_planar, box, fourbars, tree_spectrum, Pinned, reconstruct,
                terminals, operators, equilibrium, liouville, deficit, moments,
@@ -44,7 +44,7 @@ def sample(masses, edges, lengths, energy, dimension, seed, count=1, states=Fals
 
 
 def main():
-    handlers = dict(certify=certify, verify_certificate=verify_certificate,
+    handlers = dict(tree_profile=tree_profile, compliance=compliance, certify=certify, verify_certificate=verify_certificate,
                     moment_plan=moment_plan, leaf_moments=leaf_moments,
                     recover_diagonal=recover_diagonal, distance_tree=distance_tree,
                     sweep=sweep, recover_sweep=recover_sweep, volume_bounds=volume_bounds,

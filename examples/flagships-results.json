@@ -1,0 +1,512 @@
+{
+  "version": "0.4.0",
+  "planar_pendulum": {
+    "jet_rank": 5,
+    "pivots": [
+      "3",
+      "6",
+      "-2",
+      "486",
+      "6"
+    ],
+    "tangent_vs_difference": 7.30704385887293e-11,
+    "Gram_difference": 1.545519268120188e-11,
+    "other_velocity_difference": 1.3322676295501878e-15,
+    "energy_drift": 5.517776457963919e-09
+  },
+  "open_rods": {
+    "spatial_pairs": [
+      {
+        "k": 3,
+        "angular_error": 5.329070518200751e-15,
+        "energy_error": 1.3798230358297303e-07
+      },
+      {
+        "k": 4,
+        "angular_error": 4.440892098500626e-15,
+        "energy_error": 1.5779943129956564e-08
+      },
+      {
+        "k": 11,
+        "angular_error": 5.551115123125783e-15,
+        "energy_error": 2.0658123922601135e-07
+      }
+    ],
+    "parity_edges": 0,
+    "perturbed_edges": 45
+  },
+  "closed_linkages": {
+    "five_bar_reversal": 4.218847493575595e-15,
+    "components": 9,
+    "complete": [
+      {
+        "ADCB": "line2",
+        "AFEB": "line2",
+        "complete_meromorphic": true
+      }
+    ],
+    "parallel_error": 1.0408340855860843e-16,
+    "linear_error": 2.6645352591003757e-15
+  },
+  "grounded_surfaces": [
+    {
+      "joints": 5,
+      "root": 3,
+      "squared_exponents": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "data": [
+        {
+          "theta": 0.02,
+          "residual": 2.442885776453448e-13,
+          "relative_errors": [
+            0.0018108595824283063,
+            2.079529640128443e-05
+          ]
+        },
+        {
+          "theta": 0.01,
+          "residual": 7.707858776888526e-15,
+          "relative_errors": [
+            0.0009051090190050201,
+            5.199102354249424e-06
+          ]
+        },
+        {
+          "theta": 0.005,
+          "residual": 1.453447742305852e-13,
+          "relative_errors": [
+            0.00045246675238032287,
+            1.2997929946332563e-06
+          ]
+        }
+      ]
+    },
+    {
+      "joints": 7,
+      "root": 3,
+      "squared_exponents": [
+        1,
+        2,
+        3,
+        6,
+        4,
+        5,
+        10,
+        11
+      ],
+      "data": [
+        {
+          "theta": 0.02,
+          "residual": 8.525616508213926e-15,
+          "relative_errors": [
+            0.0018108595824291242,
+            2.0797035797886554e-05
+          ]
+        },
+        {
+          "theta": 0.01,
+          "residual": 3.331391796911832e-16,
+          "relative_errors": [
+            0.0009051090190038652,
+            5.1992157956818005e-06
+          ]
+        },
+        {
+          "theta": 0.005,
+          "residual": 2.482534153247273e-16,
+          "relative_errors": [
+            0.00045246675238123555,
+            1.299800232269558e-06
+          ]
+        }
+      ]
+    },
+    {
+      "joints": 9,
+      "root": 6,
+      "squared_exponents": [
+        1,
+        2,
+        3,
+        7,
+        4,
+        8,
+        13,
+        5,
+        6,
+        15
+      ],
+      "data": [
+        {
+          "theta": 0.02,
+          "residual": 2.4825341532472726e-16,
+          "relative_errors": [
+            0.0018110088863544482,
+            2.225681526145e-06
+          ]
+        },
+        {
+          "theta": 0.01,
+          "residual": 2.482534153247273e-16,
+          "relative_errors": [
+            0.0009051286349545484,
+            2.7824688931751087e-07
+          ]
+        },
+        {
+          "theta": 0.005,
+          "residual": 2.4825341532472726e-16,
+          "relative_errors": [
+            0.00045246926333173375,
+            3.478141137911051e-08
+          ]
+        }
+      ]
+    },
+    {
+      "joints": 8,
+      "root": 4,
+      "squared_exponents": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        13
+      ],
+      "data": [
+        {
+          "theta": 0.02,
+          "residual": 2.396682302503803e-16,
+          "relative_errors": [
+            0.0018110088235736138,
+            2.079703458160164e-05
+          ]
+        },
+        {
+          "theta": 0.01,
+          "residual": 2.2845180779262747e-16,
+          "relative_errors": [
+            0.0009051286296815249,
+            5.199215759665572e-06
+          ]
+        },
+        {
+          "theta": 0.005,
+          "residual": 2.241984430118949e-16,
+          "relative_errors": [
+            0.0004524692629619417,
+            1.2998002310976779e-06
+          ]
+        }
+      ]
+    }
+  ],
+  "hinge": {
+    "interior_root": [
+      {
+        "mass": 0.004,
+        "residual": 7.556804573657762e-13,
+        "energy": 4.595860447103184e-14,
+        "one_turn_flip_error": 0.01649034381881181,
+        "two_turn_position": 0.021550112148244507,
+        "two_turn_velocity": 0.03678853538207486
+      },
+      {
+        "mass": 0.002,
+        "residual": 9.29366063451475e-13,
+        "energy": 2.720380556751273e-14,
+        "one_turn_flip_error": 0.00823875072720008,
+        "two_turn_position": 0.010828259812898682,
+        "two_turn_velocity": 0.01848500815339621
+      },
+      {
+        "mass": 0.001,
+        "residual": 1.0864915710785234e-12,
+        "energy": 1.8084404388095628e-14,
+        "one_turn_flip_error": 0.004117523471023817,
+        "two_turn_position": 0.005427680465845937,
+        "two_turn_velocity": 0.009265630914471263
+      },
+      {
+        "mass": 0.0005,
+        "residual": 1.2014826503637466e-12,
+        "energy": 1.3331872155785325e-14,
+        "one_turn_flip_error": 0.002058266165582505,
+        "two_turn_position": 0.002717259183028744,
+        "two_turn_velocity": 0.004638651626966884
+      }
+    ],
+    "right_angle_brackets": 500,
+    "last_powers": [
+      -504437965285332091151961460776886639946151838089152805116856792315125770984413464788131304805242011086875,
+      -590606256885570541884749772942551428042092906415213688441386695785274827100237057501589632981816458291376
+    ]
+  },
+  "Gram": [
+    {
+      "N": 4,
+      "k": 64,
+      "d": 35,
+      "linear": 0.8849227389789429,
+      "cubic": 38.884922738978936,
+      "variance": 1.2428076711861837,
+      "prediction": 0.422750220350337,
+      "sampled_variance": 1.2426646083758988,
+      "tree_formula": {
+        "overlap": 1.7698454779578854,
+        "overlap_supremum": 3,
+        "variance": 1.242807671186184,
+        "infimum": 1.1875,
+        "supremum": 1.28125,
+        "prediction": 0.422750220350337
+      },
+      "inferred_dimension": {
+        "moving": 4,
+        "samples": 96,
+        "reciprocal_residual": 0.017420267379826684,
+        "estimate": 62.40440018492696,
+        "alpha": 0.05,
+        "confidence": [
+          47.27701249324695,
+          77.53178787660697
+        ]
+      },
+      "scaled_deficit": 1.0395083264746106
+    },
+    {
+      "N": 8,
+      "k": 512,
+      "d": 135,
+      "linear": 1.6549210115725295,
+      "cubic": 334.1549210115725,
+      "variance": 1.3117571954029104,
+      "prediction": 0.43312496958941904,
+      "sampled_variance": 1.2888712474360529,
+      "tree_formula": {
+        "overlap": 3.3098420231450576,
+        "overlap_supremum": 6,
+        "variance": 1.3117571954029104,
+        "infimum": 1.298828125,
+        "supremum": 1.322265625,
+        "prediction": 0.43312496958941904
+      },
+      "inferred_dimension": {
+        "moving": 8,
+        "samples": 96,
+        "reciprocal_residual": 0.001921190735703114,
+        "estimate": 529.5105257984818,
+        "alpha": 0.05,
+        "confidence": [
+          466.0147432863296,
+          593.006308310634
+        ]
+      },
+      "scaled_deficit": 0.9906002827918617
+    },
+    {
+      "N": 16,
+      "k": 4096,
+      "d": 527,
+      "linear": 3.2464248346350084,
+      "cubic": 2716.996424834635,
+      "variance": 1.3282435789400733,
+      "prediction": 0.43555192886569966,
+      "sampled_variance": 1.3714712165527867,
+      "tree_formula": {
+        "overlap": 6.492849669270014,
+        "overlap_supremum": 15,
+        "variance": 1.3282435789400733,
+        "infimum": 1.3250732421875,
+        "supremum": 1.3323974609375,
+        "prediction": 0.43555192886569966
+      },
+      "inferred_dimension": {
+        "moving": 16,
+        "samples": 96,
+        "reciprocal_residual": 0.0002434898191444931,
+        "estimate": 4123.947894222117,
+        "alpha": 0.05,
+        "confidence": [
+          3881.943668723428,
+          4365.952119720806
+        ]
+      },
+      "scaled_deficit": 0.9997362498309034
+    },
+    {
+      "N": 32,
+      "k": 32768,
+      "d": 2079,
+      "linear": 6.450058150169959,
+      "cubic": 21818.825058150167,
+      "variance": 1.332109076922628,
+      "prediction": 0.436118063895788,
+      "sampled_variance": 1.275953361251534,
+      "tree_formula": {
+        "overlap": 12.900116300339915,
+        "overlap_supremum": 30,
+        "variance": 1.3321090769226283,
+        "infimum": 1.3313217163085938,
+        "supremum": 1.3331527709960938,
+        "prediction": 0.43611806389578806
+      }
+    }
+  ],
+  "tree_spectra": {
+    "nine_vertex_counts": [
+      1,
+      17,
+      117,
+      421,
+      856,
+      996,
+      643,
+      211,
+      29,
+      1
+    ],
+    "forks": [
+      {
+        "arm": 2,
+        "radius": 1.000000000000001,
+        "rods": 3,
+        "type": "bounded",
+        "arms": [
+          1,
+          2,
+          2
+        ],
+        "period": 12
+      },
+      {
+        "arm": 4,
+        "radius": 1.0000000000000009,
+        "rods": 4,
+        "type": "bounded",
+        "arms": [
+          1,
+          2,
+          4
+        ],
+        "period": 15
+      },
+      {
+        "arm": 6,
+        "radius": 1.1762808182599147,
+        "rods": 5,
+        "type": "Lehmer",
+        "arms": [
+          1,
+          2,
+          6
+        ],
+        "period": null
+      },
+      {
+        "arm": 8,
+        "radius": 1.2612309611371368,
+        "rods": 6,
+        "type": "below plastic",
+        "arms": [
+          1,
+          2,
+          8
+        ],
+        "period": null
+      },
+      {
+        "arm": 64,
+        "radius": 1.3247179509574227,
+        "rods": 34,
+        "type": "below plastic",
+        "arms": [
+          1,
+          2,
+          64
+        ],
+        "period": null
+      }
+    ],
+    "vertices": 2193,
+    "sites": 128,
+    "distinct": "340282366920938463463374607431768211456",
+    "identity": {
+      "equal": true,
+      "retained": 145,
+      "sensors": 145,
+      "identities": 289,
+      "largest_hidden_components": [
+        16,
+        16
+      ],
+      "maximum_cross_degree": 66
+    },
+    "changed_mass": {
+      "equal": false,
+      "reason": "diagonal",
+      "vertex": 127,
+      "power": 1,
+      "coefficients_hex": [
+        "0x127",
+        "0x128"
+      ]
+    },
+    "reconstructed": [
+      {
+        "path_sizes": [
+          2,
+          1,
+          1,
+          1,
+          3,
+          3,
+          2,
+          2
+        ],
+        "proof": {
+          "equal": true,
+          "retained": 9,
+          "sensors": 6,
+          "identities": 14,
+          "largest_hidden_components": [
+            2,
+            2
+          ],
+          "maximum_cross_degree": 22
+        }
+      },
+      {
+        "path_sizes": [
+          1,
+          2,
+          2,
+          2,
+          3,
+          3,
+          1,
+          1
+        ],
+        "proof": {
+          "equal": true,
+          "retained": 9,
+          "sensors": 6,
+          "identities": 14,
+          "largest_hidden_components": [
+            2,
+            2
+          ],
+          "maximum_cross_degree": 20
+        }
+      }
+    ],
+    "cyclic_count": 87178291200,
+    "max_residual": 9.547918011776346e-15
+  }
+}
