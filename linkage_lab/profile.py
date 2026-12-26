@@ -129,3 +129,169 @@ def tree_profile(parents, dimension, masses=None, *, rational=False):
     return dict(overlap=show(overlap), overlap_supremum=top, variance=show(v),
                 infimum=show(2*constant/dimension), supremum=show(2*(constant+top)/dimension),
                 prediction=erf(sqrt(max(0., float(v))/8)))
+
+
+def complete_profile(inertias, dimension, *, rational=False):
+    """Finite zero-field complete pinned graph, quadratic time and linear storage.
+
+    The N positive eigenvalues are those of M^(1/2) X M^(1/2) where X
+    is the Gram matrix of the N positions relative to the pin. Their
+    order and common scale do not matter. Includes the vertical vector.
+    """
+    from fractions import Fraction as Q
+    v = [Q(x) if rational else float(x) for x in inertias]
+    n = len(v)
+    if (not n or min(v) <= 0 or (not rational and not np.isfinite(v).all())
+            or type(dimension) is not int or dimension < 2*n+1):
+        raise ValueError("Use positive inertias and full rank dimension")
+    one = Q(1) if rational else 1.
+    t = [0]*n
+    overlap = one*0
+    if rational:
+        for i in range(n):
+            for j in range(i):
+                u = v[j]/(v[j]+v[i])
+                t[i] += u
+                t[j] += 1-u
+                overlap += u*(1-u)
+    else:
+        # Bound working memory by a fixed number of rows. Normalize each
+        # pair before adding, to avoid overflow on very large inertias.
+        x = np.array(v)
+        for i in range(0, n, 64):
+            y = x[i:i+64, None]
+            with np.errstate(under="ignore"):
+                r = np.minimum(x, y)/np.maximum(x, y)
+                w = np.where(x < y, r, 1.)/(1+r)
+                t[i:i+len(y)] = (w.sum(axis=1)-.5).tolist()
+                overlap += (r/(1+r)**2).sum()
+        overlap = (overlap-n/4)*.5
+    pairs = n*(n-1)//2
+    spread = sum((x-one*(n-1)/2)**2 for x in t)
+    triangles = n*(n-1)*(n-2)//6 + (sum(x*x for x in t)-pairs+2*overlap)/2
+    vertical = 2*pairs
+    repeated = (n-1)+pairs*(3-5*one/n)-2*overlap
+    pure = 4*one/3*(n-3+2*one/n)
+    third = (triangles+vertical+repeated+pure)/2
+    first = spread/4
+    variance = 2*(first+third)/dimension
+    if rational:
+        return dict(linear=str(first), cubic=str(third), variance=str(variance))
+    return dict(linear=float(first), cubic=float(third), variance=float(variance),
+                prediction=erf(sqrt(max(0., variance)/8)))
+
+
+def dense_profile(position_gram, missing, dimension, masses=None, *, tol=1.e-10):
+    """Leading variance for a pinned graph missing moving pairs in zero field.
+
+    All pin edges must be present. Input the maximizing position Gram
+    matrix, use zero-based moving indices for missing pairs. The returned
+    approximation is asymptotic when the number of holes is o(n^2).
+    """
+    C = np.asarray(position_gram, float)
+    if C.ndim != 2 or not len(C) or C.shape != (len(C),)*2 or not 0 < tol < .01:
+        raise ValueError("Check square matrix and tolerance")
+    n = len(C)
+    m = np.ones(n) if masses is None else np.asarray(masses, float)
+    if (m.shape != (n,) or not np.isfinite(m).all() or not np.isfinite(C).all()
+            or np.any(m <= 0) or not np.allclose(C, C.T, atol=0., rtol=tol)):
+        raise ValueError("Expected finite positive masses and symmetric position Gram")
+    pairs = list(missing)
+    if (any(type(x) is not int or type(y) is not int or x == y or
+            not (0 <= x < n and 0 <= y < n) for x, y in pairs)
+            or len({tuple(sorted(p)) for p in pairs}) != len(pairs)):
+        raise ValueError("Use distinct missing pairs on moving joints")
+    # Work in the eigenbasis of the mass-scaled Gram. The tangent columns
+    # are symmetrized outer products of inverse position columns.
+    eig, U = np.linalg.eigh(C*np.sqrt(m[:, None])*np.sqrt(m))
+    if eig[0] <= 0:
+        raise ValueError("Expected a resolved positive definite matrix")
+    base = complete_profile(eig, dimension)
+    extra = 0.
+    if pairs:
+        W = U.T/np.sqrt(eig[:, None])
+        W /= np.linalg.norm(W, axis=0)
+        H = W.T@W
+        i, j = np.array(pairs).T
+        if np.max(np.abs(H[i, j])) > tol:
+            raise ValueError("Input fails the determinant stationarity test at missing edges")
+        K = H[np.ix_(i, i)]*H[np.ix_(j, j)]+H[np.ix_(i, j)]*H[np.ix_(j, i)]
+        # Diagonal of t minus its mean. The self term equals one half.
+        score = (eig[None, :]/(eig[:, None]+eig[None, :])).sum(axis=1)-n/2
+        overlap = (W[:, i]*W[:, j]).T@score
+        extra = float(overlap@np.linalg.solve(K, overlap))
+    return dict(complete=base["variance"], projection_squared=2*extra,
+                leading_variance=base["variance"]+extra/dimension,
+                missing_count=len(pairs))
+
+
+def separated_profile(precision, missing, order=None):
+    """Exact projection for hierarchically scaled inverse position Grams.
+
+    Given rational H, scale row and column order[r] of H by epsilon**r.
+    All pin edges are present. Return the limit of the projection term
+    as epsilon tends to zero, and its leading contribution to k*variance.
+    A finite-N variance on the graph with holes still has a remainder.
+    """
+    from fractions import Fraction as Q
+    from .ports import _arr, _solve
+    H = _arr(precision)
+    n = len(H)
+    if not n or H.shape != (n, n) or np.any(H != H.T):
+        raise ValueError("Expected a symmetric positive definite precision")
+    indices = list(range(n)) if order is None else list(order)
+    if any(type(i) is not int for i in indices) or sorted(indices) != list(range(n)):
+        raise ValueError("Order must be a permutation of the moving vertices")
+    pairs = list(missing)
+    if (any(type(i) is not int or type(j) is not int or i == j or not
+            (0 <= i < n and 0 <= j < n) or H[i, j] for i, j in pairs)
+            or len({tuple(sorted(p)) for p in pairs}) != len(pairs)):
+        raise ValueError("Use distinct missing pairs with zero precision entry")
+    # Project onto each successive direction in the column flag without
+    # computing a square root. R is the Gram of the remaining residuals.
+    R = H.copy()
+    rhs = np.full(len(pairs), Q(0), dtype=object)
+    for t, i in enumerate(indices):
+        pivot = R[i, i]
+        if pivot <= 0:
+            raise ValueError("Precision must be positive definite")
+        active = np.flatnonzero(R[i])
+        delta = np.outer(R[i, active], R[i, active])/pivot
+        score = Q(n-1-2*t, 2)
+        for k, (a, b) in enumerate(pairs):
+            if R[i, a] and R[i, b]:
+                rhs[k] += score*R[i, a]*R[i, b]/pivot
+        R[np.ix_(active, active)] -= delta
+
+    # Construct the sparsity graph of the Gram of the pair products.
+    # Only blocks with a nonzero projection need a dense solve.
+    lookup = {tuple(sorted(pair)): k for k, pair in enumerate(pairs)}
+    nbr = [np.flatnonzero(row).tolist() for row in H]
+    def gram(k, l):
+        i, j = pairs[k]
+        a, b = pairs[l]
+        return H[i, a]*H[j, b]+H[i, b]*H[j, a]
+
+    seen, sizes, total = set(), [], Q(0)
+    for first in range(len(pairs)):
+        if not rhs[first] or first in seen:
+            continue
+        stack, block = [first], []
+        seen.add(first)
+        while stack:
+            k = stack.pop()
+            block.append(k)
+            i, j = pairs[k]
+            for a in nbr[i]:
+                for b in nbr[j]:
+                    l = lookup.get((min(a, b), max(a, b)))
+                    if l is not None and l not in seen and gram(k, l):
+                        seen.add(l)
+                        stack.append(l)
+        K = np.array([[gram(k, l) for l in block] for k in block], dtype=object)
+        z = rhs[block]
+        total += 2*(z@_solve(K, z[:, None])[:, 0])
+        sizes.append(len(block))
+    return dict(projection_squared=total, correction=total/2,
+                missing_count=len(pairs), solve_sizes=tuple(sizes),
+                spread=Q(n*(n*n-1), 12))

@@ -1,0 +1,12 @@
+{
+  "order": 16,
+  "inputs": 4,
+  "block_krylov_index": 13,
+  "full_readings": 26,
+  "full_right_sides": 104,
+  "directional_only": 29,
+  "directional_and_slope": 16,
+  "imaginary_axis": 16,
+  "all_slopes_recovered": true,
+  "real_and_imaginary_replay": 149
+}

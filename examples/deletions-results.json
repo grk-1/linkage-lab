@@ -1,0 +1,47 @@
+[
+  {
+    "vertices": 48,
+    "pairs_per_group": 1,
+    "removed": 16,
+    "largest_solve": 1,
+    "fraction_captured": 0.6456795484151107,
+    "projection_squared": "118960000000000000000/20000000000000001",
+    "lower": "118960000000000000000/20000000000000001"
+  },
+  {
+    "vertices": 60,
+    "pairs_per_group": 2,
+    "removed": 60,
+    "largest_solve": 5,
+    "fraction_captured": 0.7796610169491525,
+    "projection_squared": "280600000000000000000/20000000000000001",
+    "lower": "280600000000000000000/20000000000000001"
+  },
+  {
+    "vertices": 90,
+    "pairs_per_group": 4,
+    "removed": 220,
+    "largest_solve": 22,
+    "fraction_captured": 0.8736881096431658,
+    "projection_squared": "353800000000000000000/6666666666666667",
+    "lower": "353800000000000000000/6666666666666667"
+  },
+  {
+    "vertices": 102,
+    "pairs_per_group": 8,
+    "removed": 552,
+    "largest_solve": 92,
+    "fraction_captured": 0.9266557723733538,
+    "projection_squared": "1638800000000000000000/20000000000000001",
+    "lower": "1638800000000000000000/20000000000000001"
+  },
+  {
+    "vertices": 99,
+    "pairs_per_group": 16,
+    "removed": 1128,
+    "largest_solve": 376,
+    "fraction_captured": 0.953469387755102,
+    "projection_squared": "513920000000000000000/6666666666666667",
+    "lower": "513920000000000000000/6666666666666667"
+  }
+]

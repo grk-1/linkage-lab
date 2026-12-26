@@ -142,3 +142,36 @@ def fourbars(squared_lengths, masses):
     return dict(components=cases, parallel_mass_ratios=list(map(str,ratios)),
                 any_integrable=any(c["complete_meromorphic"] for c in cases))
 
+
+
+def common_bar(common, paths, endpoints, internal):
+    """All complex shape components in factored form for q>=2 paths.
+
+    common and every path triple are squared lengths. For a path A-F-E-B,
+    supply AF,FE,EB in that order and the internal masses F,E. endpoints
+    means masses A,B. A line number records the edge paired with AB.
+    """
+    L = Fraction(common)
+    m, n = map(Fraction, endpoints)
+    paths, internal = list(paths), list(internal)
+    if len(paths) != len(internal) or len(paths) < 2 or min(L, m, n) <= 0:
+        raise ValueError("Need positive parameters and at least two paths")
+    ratios, factors = [m/n], []
+    for row, pair in zip(paths, internal):
+        a, b = map(Fraction, pair)
+        x = list(map(Fraction, row))
+        if len(x) != 3 or min(a, b, *x) <= 0:
+            raise ValueError("Expected positive length triples and mass pairs")
+        ratios.append(a/b)
+        lines = [i for i in range(3) if x[i] == L and x[(i+1) % 3] == x[(i+2) % 3]]
+        f = [{"shape": f"line{i+1}", "choices": [i+1]} for i in lines]
+        if len(lines) < 3:
+            f.append(dict(shape="conic" if lines else "cubic",
+                          choices=[i+1 for i in range(3) if i not in lines]))
+        factors.append(f)
+    ok = (len(paths) == 2 and len(set(ratios)) == 1
+          and all(any(j["shape"] == "line2" for j in f) for f in factors))
+    return dict(factors=factors, component_count=prod(map(len, factors)),
+                dimension=len(paths)+1, parallel_mass_ratios=list(map(str, ratios)),
+                integrable_components=[["line2", "line2"]] if ok else [],
+                any_integrable=ok)

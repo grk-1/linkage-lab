@@ -59,6 +59,8 @@ def main():
         assert run("tree_profile", dict(parents=[0, 1, 1], dimension=10, rational=True))["overlap"] == "5/4"
         assert run("compliance", dict(shifts=[0, 1], values=[1, "1/2"], end_mass=1))["unconditional"]
 
+        assert run("common_bar", example("loops"))["component_count"] == 6
+        assert run("port_bounds", example("ports"))["identified"]
         docs = [*ROOT.glob("*.md"), *ROOT.glob("docs/*.md"), *ROOT.glob("benchmarks/*.md")]
         count = 0
         for file in docs:

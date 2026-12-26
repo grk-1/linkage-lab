@@ -33,7 +33,7 @@ from .tomography import infer_reduced
 __all__ += ["infer_reduced"]
 from .sweep import sweep, recover_sweep, compliance
 __all__ += ["sweep", "recover_sweep", "compliance"]
-__version__ = "0.4.0"
+__version__ = "0.5.0"
 from .branches import BranchSampler
 from .constraints import Constraints
 from .words import WordLaw
@@ -52,3 +52,25 @@ from .sweep import longer_path
 __all__ += ["longer_path"]
 from .path import path_readings, recover_path
 __all__ += ["path_readings", "recover_path"]
+from .ports import ProbeBounds, PortModel, port_bounds
+__all__ += ["ProbeBounds", "PortModel", "port_bounds"]
+from .region import PortRegion
+__all__ += ["PortRegion"]
+from .hinges import HingeTree
+__all__ += ["HingeTree"]
+from .powers import PowerLaw
+__all__ += ["PowerLaw"]
+from .spectra import common_bar
+__all__ += ["common_bar"]
+from .profile import complete_profile
+__all__ += ["complete_profile"]
+from .profile import dense_profile
+__all__ += ["dense_profile"]
+from .profile import separated_profile
+__all__ += ["separated_profile"]
+from .hermitian import HermitianProbes
+__all__ += ["HermitianProbes"]
+from .directional import DirectionalReadings
+__all__ += ["DirectionalReadings"]
+from .directional import DesignAudit
+__all__ += ["DesignAudit"]

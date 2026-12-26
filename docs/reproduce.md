@@ -53,3 +53,20 @@ Each command accepts a JSON object whose fields match the Python keyword argumen
 * Tensor Gauss–Legendre quadrature tests three rods. Enumeration checks both determinant laws and a five-point Fourier product rule tests the first two moments in the plane. Seeded statistical checks allow sampling error. They complement the distributional arguments.
 * Direct solves test the oblique projection, the logarithmic determinant and projection back to the physical constraints. A Gram integration checks repeated Cartesian steps including gravity. The upper bounds in the hub experiment are rational. Floating trajectories and estimates are diagnostic.
 * A numerical fit may return a tiny residual at a large parameter error. Validate held-out shifts, inspect conditioning and distinguish terminal order from vertex labelling. An interval box is conditional on its topology and stated input errors.
+
+## Response bounds and motion on shared faces
+
+For the recorded output use the recorded benchmark environment above, with the following optional components. The Python-only rational code also works without python-flint. That route can take considerably longer on the high-bit-length cases. The noisy example can verify all stored certificates without the optional packages.
+
+```sh
+python -m pip install python-flint==0.9.0 cvxpy==1.8.2 clarabel==0.11.1 scs==3.4.0
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+python -m examples.noisy --replay
+python -m examples.noisy > local-noisy.json
+python -m benchmarks.frontier --quick
+python -m benchmarks.frontier > local-focused.json
+python -m benchmarks.frontier --variant wide > local-wide.json
+python -m benchmarks.frontier --variant large > local-large.json
+```
+
+Compare the fields in [the report](../benchmarks/FRONTIER.md). Timing and floating outputs depend on the host. Solver searches may return different valid proofs. The saved rational proofs replay without solver tolerances. The optional conic test is skipped if CVXPY is absent. Build and install a wheel outside the source directory before running `python tests/check_install.py` to exercise the installed CLI and every Python block in the guides.

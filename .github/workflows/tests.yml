@@ -29,3 +29,9 @@ jobs:
           python -m benchmarks.topology --quick
           python -m unittest discover -s tests -p test_variations.py -v
           python -m benchmarks.paths --quick
+          python -m examples.noisy --replay
+          python -m benchmarks.frontier --quick
+          python -m pip install ".[fast,conic]"
+          python -m unittest discover -s tests -p test_ports.py -v
+          python -m unittest discover -s tests -p test_hermitian.py -v
+          python -m unittest discover -s tests -p test_complete.py -v

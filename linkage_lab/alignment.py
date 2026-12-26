@@ -110,7 +110,7 @@ def _basis(models, candidates, cap):
 
 
 def align_trees(models, hierarchy=None, *, coefficients=None, max_rank=16,
-                epsilon="1/10", max_rows=100000):
+                epsilon="1/10", max_rows=100000, power=1, evidence=None, max_width=64):
     """Re-express signed tree models with labelled leaves on a common hierarchy.
 
     A model is (leaves, joins, final) as for TensorLaw. Leaf order and
@@ -119,6 +119,7 @@ def align_trees(models, hierarchy=None, *, coefficients=None, max_rank=16,
     coefficients. Returns a TensorLaw with ranks in node order, the chosen
     hierarchy and one readout per original model. Cut ranks are computed by
     rational elimination on Gram matrices, without numerical thresholding.
+    With power>1 or evidence the result is a conditional PowerLaw.
     """
     ms = [_Model(*t) for t in models]
     if not ms or type(max_rank) is not int or max_rank < 1:
@@ -148,6 +149,11 @@ def align_trees(models, hierarchy=None, *, coefficients=None, max_rank=16,
         joins.append((i, j, tensor))
     queries = tuple(tuple(m.value(x) for x in blocks[-1]) for m in ms)
     final = [sum(a*b for a, b in zip(weights, y)) for y in zip(*queries)]
-    out = TensorLaw(leaves, joins, final, epsilon=epsilon, max_rows=max_rows)
+    if type(power) is not int or power != 1 or evidence is not None:
+        from .powers import PowerLaw
+        out = PowerLaw(leaves, joins, final, power, evidence=evidence, epsilon=epsilon,
+                       max_rows=max_rows, max_width=max_width)
+    else:
+        out = TensorLaw(leaves, joins, final, epsilon=epsilon, max_rows=max_rows)
     out.hierarchy, out.ranks, out.readouts = tuple(pairs), tuple(ranks), queries
     return out

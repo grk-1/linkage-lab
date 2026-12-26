@@ -2,9 +2,11 @@
 
 Linkage Lab recovers mechanical trees from boundary data, proves when two models have identical responses and draws independent equilibrium states of rigid rods. It computes discrete spectra and sensor visibility, transports variations on constrained systems and tests planar rigidity. For signed tensor networks it bounds absolute sums, compares latent models on different trees and samples the original distribution.
 
-**Eren Ercan · version 0.4.0 · Python ≥ 3.10 · NumPy ≥ 1.23**
+**Eren Ercan · version 0.5.0 · Python ≥ 3.10 · NumPy ≥ 1.23**
 
-The [seven research cases](docs/flagships.md) include the component exception of two coupled four-bars, complex continuation of a spatial hinge, the Lehmer multiplier and an all-frequency identity on 2,193 moving vertices. The [new comparisons](benchmarks/advances.json) include 128 independent configurations of 2,046 rods, a 256-edge inverse problem and a distribution on $2^{160}$ records. These are reproducible mathematical examples, with exact decisions and floating diagnostics identified separately.
+For systems with a known spectral band and input Gram matrix, [recover the response or construct the extremal alternatives](docs/ports.md). This works for symmetric operators of unknown size, including systems with no tree structure. [Test the methods](benchmarks/FRONTIER.md) on a 65,536-state model, a 4,612-degree-of-freedom mechanism and conditional sums over signed trees.
+
+The [seven research cases](docs/flagships.md) include the component exception of two coupled four-bars, complex continuation of a spatial hinge, the Lehmer multiplier and an all-frequency identity on 2,193 moving vertices. The [0.4 comparisons](benchmarks/advances.json) include 128 independent configurations of 2,046 rods, a 256-edge inverse problem and a distribution on $2^{160}$ records. These are reproducible mathematical examples, with exact decisions and floating diagnostics identified separately.
 
 ## Start here
 
@@ -15,6 +17,9 @@ python -m pip install .
 linkage-lab sweep examples/subdivided.json | linkage-lab recover_sweep
 linkage-lab certify examples/hidden.json
 python -m examples.fieldwork
+linkage-lab port_bounds examples/ports.json
+linkage-lab common_bar examples/loops.json
+python -m examples.noisy --replay
 python -m unittest discover -s tests -v
 ```
 
@@ -22,6 +27,10 @@ With NumPy installed, `python -m linkage_lab` runs from the checkout. Every CLI 
 
 | Question | Start with | Assumptions |
 |---|---|---|
+| Which input should I probe next? | [ProbeBounds, DirectionalReadings, DesignAudit, HermitianProbes and PortRegion](docs/ports.md) | Known band and normalization, directional output with or without slope, full values, upper half-plane probes for Hermitian systems |
+| Can I advance a whole branching rotation system in one step? | [HingeTree](docs/extension.md) | Equal charged pair sums per frame for the closed form |
+| What does a missing matching change? | [complete_profile, dense_profile and separated_profile](docs/extension.md) | Pinned, zero field, dense graph |
+| Can I condition a signed model and draw from its powers? | [PowerLaw](docs/extension.md) | Rational tensor tree, positive integer power |
 | How can I sample a branching mechanism with extreme masses? | [BranchSampler](docs/algorithms.md) | Pinned or free, zero field, 2D to 4D |
 | Can I count invisible modes or enclose a multiplier? | [TreeModes](docs/algorithms.md) | Rational weights, constant centre tensions |
 | Is a hidden longer chain compatible with the same data? | [recover_path, path_readings, longer_path](docs/paths.md) | Either both normalized ends or physical single-tip compliance |
@@ -87,4 +96,4 @@ The flagship continuation and SciPy comparisons require the optional dependencie
 
 ## Citation and terms
 
-Cite Eren Ercan, *Linkage Lab*, version 0.4.0, computer software, 2026. Include the method, input, version and seed used in an experiment. [CITATION.cff](CITATION.cff) contains the machine-readable record. [Provenance](PROVENANCE.md) lists the mathematical sources and dependency terms. No project licence has been selected. No public release identifier has been assigned.
+Cite Eren Ercan, *Linkage Lab*, version 0.5.0, computer software, 2026. Include the method, input, version and seed used in an experiment. [CITATION.cff](CITATION.cff) contains the machine-readable record. [Provenance](PROVENANCE.md) lists the mathematical sources and dependency terms. No project licence has been selected. No public release identifier has been assigned.
