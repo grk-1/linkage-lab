@@ -1,0 +1,728 @@
+[
+  {
+    "n": 128,
+    "k": 2,
+    "draws": 256,
+    "repetitions": 12,
+    "summary": {
+      "independent": {
+        "medians": {
+          "seconds": 0.0661188440008118,
+          "global_mean": 0.4713489004894499,
+          "early_mean": 0.47027631403687087,
+          "cosines": 58256.0
+        },
+        "means": {
+          "global_mean": 0.4712650802174811,
+          "early_mean": 0.47013368157155666
+        },
+        "between_run_sd": {
+          "global_mean": 0.0020259850800288886,
+          "early_mean": 0.0076372177182018035
+        }
+      },
+      "particle": {
+        "medians": {
+          "seconds": 0.004277342999557732,
+          "global_mean": 0.4734016057404926,
+          "early_mean": 0.468900850039739,
+          "cosines": 58293.0,
+          "particles": 459.0,
+          "resamplings": 1.0,
+          "ancestors": 299.0,
+          "terminal_ess": 392.87638270155486
+        },
+        "means": {
+          "global_mean": 0.472980713879531,
+          "early_mean": 0.469165166671986
+        },
+        "between_run_sd": {
+          "global_mean": 0.0032045245433526687,
+          "early_mean": 0.007122915200526262
+        }
+      }
+    },
+    "runs": {
+      "independent": [
+        {
+          "seconds": 0.08284784199713613,
+          "global_mean": 0.47280031741484746,
+          "early_mean": 0.4677374890128236,
+          "cosines": 59177
+        },
+        {
+          "seconds": 0.061193030000140425,
+          "global_mean": 0.4683150739449986,
+          "early_mean": 0.4672512665950376,
+          "cosines": 57769
+        },
+        {
+          "seconds": 0.0654097440019541,
+          "global_mean": 0.4747397114584551,
+          "early_mean": 0.4767888323544186,
+          "cosines": 57348
+        },
+        {
+          "seconds": 0.06876553199981572,
+          "global_mean": 0.47068125092177954,
+          "early_mean": 0.46699632130765983,
+          "cosines": 61706
+        },
+        {
+          "seconds": 0.05134973700114642,
+          "global_mean": 0.47127585495054386,
+          "early_mean": 0.4794707956525591,
+          "cosines": 59877
+        },
+        {
+          "seconds": 0.05015015100070741,
+          "global_mean": 0.4693123283090005,
+          "early_mean": 0.4553332025501566,
+          "cosines": 58106
+        },
+        {
+          "seconds": 0.06443459000001894,
+          "global_mean": 0.47144410609109866,
+          "early_mean": 0.4777977827740255,
+          "cosines": 58406
+        },
+        {
+          "seconds": 0.0653863680017821,
+          "global_mean": 0.47142194602835585,
+          "early_mean": 0.4596950813368279,
+          "cosines": 57956
+        },
+        {
+          "seconds": 0.06836978600040311,
+          "global_mean": 0.47393335820132537,
+          "early_mean": 0.4728151390609182,
+          "cosines": 60545
+        },
+        {
+          "seconds": 0.08826476199828903,
+          "global_mean": 0.4701879117620495,
+          "early_mean": 0.46622334647719404,
+          "cosines": 58926
+        },
+        {
+          "seconds": 0.06682794399966951,
+          "global_mean": 0.4725912488294956,
+          "early_mean": 0.4783899267102625,
+          "cosines": 57580
+        },
+        {
+          "seconds": 0.06809284100017976,
+          "global_mean": 0.46847785469782355,
+          "early_mean": 0.47310499502679704,
+          "cosines": 57348
+        }
+      ],
+      "particle": [
+        {
+          "seconds": 0.00472152099973755,
+          "global_mean": 0.4771382770095415,
+          "early_mean": 0.46501741673737185,
+          "cosines": 59182,
+          "particles": 466,
+          "resamplings": 0,
+          "ancestors": 466,
+          "terminal_ess": 256.3011248684231
+        },
+        {
+          "seconds": 0.004048634000355378,
+          "global_mean": 0.4741113976211987,
+          "early_mean": 0.4713656052021594,
+          "cosines": 57785,
+          "particles": 455,
+          "resamplings": 0,
+          "ancestors": 455,
+          "terminal_ess": 232.01405821418314
+        },
+        {
+          "seconds": 0.004919563998555532,
+          "global_mean": 0.4724931017442315,
+          "early_mean": 0.466324800541427,
+          "cosines": 57404,
+          "particles": 452,
+          "resamplings": 1,
+          "ancestors": 294,
+          "terminal_ess": 391.7768792195894
+        },
+        {
+          "seconds": 0.0036057779980183113,
+          "global_mean": 0.47290442148438216,
+          "early_mean": 0.4685230404394447,
+          "cosines": 61722,
+          "particles": 486,
+          "resamplings": 1,
+          "ancestors": 300,
+          "terminal_ess": 461.7904502364046
+        },
+        {
+          "seconds": 0.0045060519987600856,
+          "global_mean": 0.47494916581235785,
+          "early_mean": 0.46654971406986995,
+          "cosines": 59817,
+          "particles": 471,
+          "resamplings": 0,
+          "ancestors": 471,
+          "terminal_ess": 236.50019708797922
+        },
+        {
+          "seconds": 0.0029761359983240254,
+          "global_mean": 0.4681117914899052,
+          "early_mean": 0.46464165765455884,
+          "cosines": 58166,
+          "particles": 458,
+          "resamplings": 1,
+          "ancestors": 298,
+          "terminal_ess": 398.63623165810753
+        },
+        {
+          "seconds": 0.0034500080000725575,
+          "global_mean": 0.4726450224496012,
+          "early_mean": 0.46927865964003335,
+          "cosines": 58420,
+          "particles": 460,
+          "resamplings": 0,
+          "ancestors": 460,
+          "terminal_ess": 229.88577904057252
+        },
+        {
+          "seconds": 0.007817604000592837,
+          "global_mean": 0.46782336235836947,
+          "early_mean": 0.4543574541178521,
+          "cosines": 57912,
+          "particles": 456,
+          "resamplings": 1,
+          "ancestors": 281,
+          "terminal_ess": 393.97588618352034
+        },
+        {
+          "seconds": 0.0055192010004248004,
+          "global_mean": 0.4756041145025571,
+          "early_mean": 0.4745325167725198,
+          "cosines": 60579,
+          "particles": 477,
+          "resamplings": 0,
+          "ancestors": 477,
+          "terminal_ess": 259.06052170444104
+        },
+        {
+          "seconds": 0.002953762999823084,
+          "global_mean": 0.47705242648513607,
+          "early_mean": 0.48395755800066126,
+          "cosines": 58928,
+          "particles": 464,
+          "resamplings": 1,
+          "ancestors": 296,
+          "terminal_ess": 450.5053894623593
+        },
+        {
+          "seconds": 0.003932211999199353,
+          "global_mean": 0.473898789996603,
+          "early_mean": 0.47473347939257093,
+          "cosines": 57531,
+          "particles": 453,
+          "resamplings": 1,
+          "ancestors": 289,
+          "terminal_ess": 428.88269622085005
+        },
+        {
+          "seconds": 0.005211386000155471,
+          "global_mean": 0.4690366956004882,
+          "early_mean": 0.4707000974953637,
+          "cosines": 57404,
+          "particles": 452,
+          "resamplings": 1,
+          "ancestors": 279,
+          "terminal_ess": 406.3731180386679
+        }
+      ]
+    }
+  },
+  {
+    "n": 4096,
+    "k": 2,
+    "draws": 128,
+    "repetitions": 12,
+    "summary": {
+      "independent": {
+        "medians": {
+          "seconds": 1.1120876714994665,
+          "global_mean": 0.47313253355157137,
+          "early_mean": 0.4620278150857753,
+          "cosines": 1554458.5
+        },
+        "means": {
+          "global_mean": 0.4732065683470157,
+          "early_mean": 0.46387682828527255
+        },
+        "between_run_sd": {
+          "global_mean": 0.0005737303016288312,
+          "early_mean": 0.007097975429462475
+        }
+      },
+      "particle": {
+        "medians": {
+          "seconds": 0.10690514049929334,
+          "global_mean": 0.473077760058964,
+          "early_mean": 0.46942024726966103,
+          "cosines": 1554052.5,
+          "particles": 379.5,
+          "resamplings": 33.0,
+          "ancestors": 20.0,
+          "terminal_ess": 281.95974707511385
+        },
+        "means": {
+          "global_mean": 0.47330846609001126,
+          "early_mean": 0.47392718019800856
+        },
+        "between_run_sd": {
+          "global_mean": 0.0012187844893369615,
+          "early_mean": 0.02931673599750401
+        }
+      }
+    },
+    "runs": {
+      "independent": [
+        {
+          "seconds": 1.409611879997101,
+          "global_mean": 0.4736500239065718,
+          "early_mean": 0.4600273583972226,
+          "cosines": 1573406
+        },
+        {
+          "seconds": 1.0616122169994924,
+          "global_mean": 0.47323396537056633,
+          "early_mean": 0.47119682422687825,
+          "cosines": 1528258
+        },
+        {
+          "seconds": 1.1979547619994264,
+          "global_mean": 0.47368083554910495,
+          "early_mean": 0.45899289824582623,
+          "cosines": 1544255
+        },
+        {
+          "seconds": 1.5048135190008907,
+          "global_mean": 0.4742658034717506,
+          "early_mean": 0.4616961869829678,
+          "cosines": 1504153
+        },
+        {
+          "seconds": 0.9431097989981936,
+          "global_mean": 0.473134164309794,
+          "early_mean": 0.4681758244181491,
+          "cosines": 1611385
+        },
+        {
+          "seconds": 0.8760976029989251,
+          "global_mean": 0.4731309027933487,
+          "early_mean": 0.47170347445945826,
+          "cosines": 1564662
+        },
+        {
+          "seconds": 1.1625631259994407,
+          "global_mean": 0.4726240699631813,
+          "early_mean": 0.461806449730517,
+          "cosines": 1630904
+        },
+        {
+          "seconds": 1.2939832289994229,
+          "global_mean": 0.4728762955052481,
+          "early_mean": 0.4748135612245926,
+          "cosines": 1526189
+        },
+        {
+          "seconds": 0.8804688259988325,
+          "global_mean": 0.47388663060329395,
+          "early_mean": 0.4668728183901376,
+          "cosines": 1493226
+        },
+        {
+          "seconds": 1.471707709999464,
+          "global_mean": 0.4725645800045738,
+          "early_mean": 0.44875623240956486,
+          "cosines": 1595571
+        },
+        {
+          "seconds": 0.9190896719992452,
+          "global_mean": 0.4723546816680356,
+          "early_mean": 0.4622491804410336,
+          "cosines": 1426320
+        },
+        {
+          "seconds": 1.040735113001574,
+          "global_mean": 0.47307686701871926,
+          "early_mean": 0.4602311304969232,
+          "cosines": 1572210
+        }
+      ],
+      "particle": [
+        {
+          "seconds": 0.1182298380008433,
+          "global_mean": 0.4748984421830368,
+          "early_mean": 0.4829536630280257,
+          "cosines": 1572480,
+          "particles": 384,
+          "resamplings": 33,
+          "ancestors": 23,
+          "terminal_ess": 328.87549589601434
+        },
+        {
+          "seconds": 0.13198317999922438,
+          "global_mean": 0.471960780597001,
+          "early_mean": 0.4541682274723218,
+          "cosines": 1527435,
+          "particles": 373,
+          "resamplings": 33,
+          "ancestors": 22,
+          "terminal_ess": 249.96693358260086
+        },
+        {
+          "seconds": 0.14141414299956523,
+          "global_mean": 0.47367251460314885,
+          "early_mean": 0.43936701938270734,
+          "cosines": 1543815,
+          "particles": 377,
+          "resamplings": 32,
+          "ancestors": 19,
+          "terminal_ess": 225.51875004958774
+        },
+        {
+          "seconds": 0.11195349999979953,
+          "global_mean": 0.4759287023524342,
+          "early_mean": 0.4754477729580751,
+          "cosines": 1502865,
+          "particles": 367,
+          "resamplings": 32,
+          "ancestors": 20,
+          "terminal_ess": 348.42073662832775
+        },
+        {
+          "seconds": 0.0988724220005679,
+          "global_mean": 0.4724432957539329,
+          "early_mean": 0.45308093223491386,
+          "cosines": 1613430,
+          "particles": 394,
+          "resamplings": 33,
+          "ancestors": 19,
+          "terminal_ess": 375.80535773644175
+        },
+        {
+          "seconds": 0.09957773499991163,
+          "global_mean": 0.47177139916038097,
+          "early_mean": 0.4887577612970725,
+          "cosines": 1564290,
+          "particles": 382,
+          "resamplings": 33,
+          "ancestors": 20,
+          "terminal_ess": 299.46105139639377
+        },
+        {
+          "seconds": 0.11202147099902504,
+          "global_mean": 0.47302606687862503,
+          "early_mean": 0.5041665703515389,
+          "cosines": 1629810,
+          "particles": 398,
+          "resamplings": 32,
+          "ancestors": 22,
+          "terminal_ess": 247.4994582737743
+        },
+        {
+          "seconds": 0.09936744500009809,
+          "global_mean": 0.47367868889479336,
+          "early_mean": 0.5444721365710911,
+          "cosines": 1527435,
+          "particles": 373,
+          "resamplings": 33,
+          "ancestors": 19,
+          "terminal_ess": 265.0881108131147
+        },
+        {
+          "seconds": 0.0996449050035153,
+          "global_mean": 0.4740272468487623,
+          "early_mean": 0.4408423886007642,
+          "cosines": 1494675,
+          "particles": 365,
+          "resamplings": 33,
+          "ancestors": 20,
+          "terminal_ess": 298.831383337113
+        },
+        {
+          "seconds": 0.10251268299907679,
+          "global_mean": 0.47276511086283945,
+          "early_mean": 0.4730010542921953,
+          "cosines": 1597050,
+          "particles": 390,
+          "resamplings": 32,
+          "ancestors": 20,
+          "terminal_ess": 218.0089338499807
+        },
+        {
+          "seconds": 0.10196870900108479,
+          "global_mean": 0.473129453239303,
+          "early_mean": 0.4658394402471268,
+          "cosines": 1425060,
+          "particles": 348,
+          "resamplings": 33,
+          "ancestors": 18,
+          "terminal_ess": 343.24015159360886
+        },
+        {
+          "seconds": 0.11129759799950989,
+          "global_mean": 0.4723998917058767,
+          "early_mean": 0.46502919594026954,
+          "cosines": 1572480,
+          "particles": 384,
+          "resamplings": 31,
+          "ancestors": 19,
+          "terminal_ess": 217.74186268603478
+        }
+      ]
+    }
+  },
+  {
+    "n": 4096,
+    "k": 3,
+    "draws": 128,
+    "repetitions": 12,
+    "summary": {
+      "independent": {
+        "medians": {
+          "seconds": 0.3932614569985162,
+          "global_mean": 0.3179309224725455,
+          "early_mean": 0.31717682749923953,
+          "cosines": 949356.5
+        },
+        "means": {
+          "global_mean": 0.31782695029029906,
+          "early_mean": 0.3164023848568763
+        },
+        "between_run_sd": {
+          "global_mean": 0.00037331021593930215,
+          "early_mean": 0.008467679018299595
+        }
+      },
+      "particle": {
+        "medians": {
+          "seconds": 0.06841345700013335,
+          "global_mean": 0.31751110943441263,
+          "early_mean": 0.3200902693556712,
+          "cosines": 950040.0,
+          "particles": 232.0,
+          "resamplings": 15.0,
+          "ancestors": 25.0,
+          "terminal_ess": 153.23561653055114
+        },
+        "means": {
+          "global_mean": 0.3174948385924065,
+          "early_mean": 0.319069541909014
+        },
+        "between_run_sd": {
+          "global_mean": 0.0008454822588994551,
+          "early_mean": 0.018269113984532577
+        }
+      }
+    },
+    "runs": {
+      "independent": [
+        {
+          "seconds": 0.4345004989991139,
+          "global_mean": 0.3177702027561496,
+          "early_mean": 0.3112075534962653,
+          "cosines": 945221
+        },
+        {
+          "seconds": 0.41124568400118733,
+          "global_mean": 0.31744810525578465,
+          "early_mean": 0.31414159262910013,
+          "cosines": 960499
+        },
+        {
+          "seconds": 0.3961114309968252,
+          "global_mean": 0.31795778931241997,
+          "early_mean": 0.32578619228488537,
+          "cosines": 954021
+        },
+        {
+          "seconds": 0.3904114830002072,
+          "global_mean": 0.31824952861757005,
+          "early_mean": 0.31660262044494525,
+          "cosines": 949869
+        },
+        {
+          "seconds": 0.3375900190003449,
+          "global_mean": 0.3171313407000184,
+          "early_mean": 0.32381158823333445,
+          "cosines": 926721
+        },
+        {
+          "seconds": 0.3901200020009128,
+          "global_mean": 0.3180752658465668,
+          "early_mean": 0.3054793524949576,
+          "cosines": 962719
+        },
+        {
+          "seconds": 0.4294237499998417,
+          "global_mean": 0.3180834940688746,
+          "early_mean": 0.31155553453515855,
+          "cosines": 929884
+        },
+        {
+          "seconds": 0.4210672130029707,
+          "global_mean": 0.31797473184147695,
+          "early_mean": 0.321586827935775,
+          "cosines": 936639
+        },
+        {
+          "seconds": 0.3372547899998608,
+          "global_mean": 0.31763660685015527,
+          "early_mean": 0.319878455946909,
+          "cosines": 947192
+        },
+        {
+          "seconds": 0.34672508599760476,
+          "global_mean": 0.31733897727827326,
+          "early_mean": 0.32905543055504205,
+          "cosines": 948844
+        },
+        {
+          "seconds": 0.3787309510007617,
+          "global_mean": 0.31790405563267105,
+          "early_mean": 0.2999724351726085,
+          "cosines": 953874
+        },
+        {
+          "seconds": 0.4239203870019992,
+          "global_mean": 0.3183533053236285,
+          "early_mean": 0.3177510345535338,
+          "cosines": 983209
+        }
+      ],
+      "particle": [
+        {
+          "seconds": 0.0662069589998282,
+          "global_mean": 0.31923853391693247,
+          "early_mean": 0.31007701307154706,
+          "cosines": 945945,
+          "particles": 231,
+          "resamplings": 15,
+          "ancestors": 25,
+          "terminal_ess": 151.10158326547162
+        },
+        {
+          "seconds": 0.06999373399958131,
+          "global_mean": 0.3172401816245852,
+          "early_mean": 0.3221527279356219,
+          "cosines": 962325,
+          "particles": 235,
+          "resamplings": 15,
+          "ancestors": 26,
+          "terminal_ess": 214.06374886856204
+        },
+        {
+          "seconds": 0.06939555799908703,
+          "global_mean": 0.3165342425841785,
+          "early_mean": 0.3346180920918405,
+          "cosines": 954135,
+          "particles": 233,
+          "resamplings": 15,
+          "ancestors": 27,
+          "terminal_ess": 186.27570843995574
+        },
+        {
+          "seconds": 0.06535658999928273,
+          "global_mean": 0.3181204103955209,
+          "early_mean": 0.33432755318737706,
+          "cosines": 950040,
+          "particles": 232,
+          "resamplings": 15,
+          "ancestors": 22,
+          "terminal_ess": 155.36964979563066
+        },
+        {
+          "seconds": 0.08556024799690931,
+          "global_mean": 0.3184245576151567,
+          "early_mean": 0.2881264946649652,
+          "cosines": 925470,
+          "particles": 226,
+          "resamplings": 15,
+          "ancestors": 23,
+          "terminal_ess": 163.69602496444338
+        },
+        {
+          "seconds": 0.0634053120011231,
+          "global_mean": 0.31690225252590243,
+          "early_mean": 0.31802781077572045,
+          "cosines": 962325,
+          "particles": 235,
+          "resamplings": 15,
+          "ancestors": 24,
+          "terminal_ess": 144.20854309696045
+        },
+        {
+          "seconds": 0.06943856200086884,
+          "global_mean": 0.3161723287910203,
+          "early_mean": 0.29802180096170955,
+          "cosines": 929565,
+          "particles": 227,
+          "resamplings": 15,
+          "ancestors": 24,
+          "terminal_ess": 117.76306712518375
+        },
+        {
+          "seconds": 0.06807181000112905,
+          "global_mean": 0.3176999197868108,
+          "early_mean": 0.3276528525631657,
+          "cosines": 937755,
+          "particles": 229,
+          "resamplings": 16,
+          "ancestors": 25,
+          "terminal_ess": 144.91139769412612
+        },
+        {
+          "seconds": 0.057469273000606336,
+          "global_mean": 0.31770932852847095,
+          "early_mean": 0.34274501208169783,
+          "cosines": 945945,
+          "particles": 231,
+          "resamplings": 16,
+          "ancestors": 32,
+          "terminal_ess": 177.05813384268606
+        },
+        {
+          "seconds": 0.0644751699983317,
+          "global_mean": 0.31745942714105335,
+          "early_mean": 0.30002824303951964,
+          "cosines": 950040,
+          "particles": 232,
+          "resamplings": 15,
+          "ancestors": 23,
+          "terminal_ess": 143.5309438495975
+        },
+        {
+          "seconds": 0.06875510399913765,
+          "global_mean": 0.31687408847147464,
+          "early_mean": 0.3092538710090831,
+          "cosines": 954135,
+          "particles": 233,
+          "resamplings": 14,
+          "ancestors": 27,
+          "terminal_ess": 135.03291588815088
+        },
+        {
+          "seconds": 0.07697068400011631,
+          "global_mean": 0.31756279172777185,
+          "early_mean": 0.34380303152591984,
+          "cosines": 982800,
+          "particles": 240,
+          "resamplings": 15,
+          "ancestors": 25,
+          "terminal_ess": 190.5979874472142
+        }
+      ]
+    }
+  }
+]

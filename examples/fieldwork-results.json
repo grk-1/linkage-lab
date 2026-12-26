@@ -1,0 +1,44 @@
+{
+  "sweep": {
+    "masses": 500,
+    "shifts": 7,
+    "leaves": 128,
+    "proof": {
+      "equal": true,
+      "retained": 255,
+      "sensors": 129,
+      "identities": 383,
+      "largest_hidden_components": [
+        2,
+        2
+      ],
+      "maximum_cross_degree": 30
+    }
+  },
+  "unordered": {
+    "masses": 255,
+    "marked": 129,
+    "held_out_shift": 0.12,
+    "max_absolute_error": 1.1265593169440535e-07
+  },
+  "orbit": {
+    "rods": 512,
+    "k": 3,
+    "forward_steps": 250,
+    "reverse_steps": 250,
+    "peak_relative_energy": 5.1832952596697623e-08,
+    "peak_constraint": 1.5817538006281773e-14,
+    "reversal": 5.873079800267078e-14,
+    "join_trials": 617
+  },
+  "star": {
+    "2": {
+      "expected_trials_upper": 1.0002443493277864,
+      "exact_squared_bound": "26176022730001/26163235230001"
+    },
+    "3": {
+      "expected_trials_upper": 1.0003916568354185,
+      "exact_squared_bound": "93499185886862691904827693/93425989700831670224827693"
+    }
+  }
+}

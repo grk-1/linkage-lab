@@ -1,0 +1,4 @@
+{
+  "left": {"parents":[0,1], "masses":[1,5], "squared_lengths":[1,"1/5"], "sensors":[1]},
+  "right": {"parents":[0,1,1], "masses":[2,6,4], "squared_lengths":["1/2","1/6","1/4"], "sensors":[1]}
+}
