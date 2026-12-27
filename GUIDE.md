@@ -11,7 +11,7 @@ Given a set of resonances and a response at one mass, build a mechanical tree th
 | Special lengths or mass laws | `fourbars`, `box` | Rational |
 | Maximum determinant, trajectories and statistical mechanics | `flow`, `sample`, `dimension` | Floating point |
 
-See [worked experiments and derivations](RESEARCH.md) and [method provenance and dependency terms](PROVENANCE.md). No project licence has been chosen.
+See [worked experiments and derivations](RESEARCH.md) and [method provenance and dependency terms](PROVENANCE.md). Linkage Lab is available under the [MIT licence](LICENSE).
 
 ## From frequencies to a mechanical tree
 

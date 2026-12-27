@@ -2,7 +2,7 @@
 
 Linkage Lab recovers mechanical trees from boundary data, proves when two models have identical responses and draws independent equilibrium states of rigid rods. It computes discrete spectra and sensor visibility, transports variations on constrained systems and tests planar rigidity. For signed tensor networks it bounds absolute sums, compares latent models on different trees and samples the original distribution.
 
-**Eren Ercan · version 0.6.0 · Python ≥ 3.10 · NumPy ≥ 1.23**
+**Eren Ercan · version 0.6.0 · Python ≥ 3.10 · NumPy ≥ 1.23 · [MIT licence](LICENSE)**
 
 [Choose the next measurement or predict a whole interval](docs/identification.md) using individual real responses, full matrices, or mixed spectral data. [Certify an estimator under measurement error](docs/recovery.md) with a uniform upper bound and two indistinguishable spectra. The [matched comparisons](benchmarks/PREDICTION.md) include empirical Laplacians, an image Gram matrix, HiGHS, two Loewner fits and state Galerkin. The same release includes spatial inertia tests and degree-bounded certificates for rational first integrals.
 
@@ -12,7 +12,13 @@ The [seven research cases](docs/flagships.md) include the component exception of
 
 ## Start here
 
-From the repository root, in a Python environment of your choice, run
+Install from GitHub in a Python environment of your choice:
+
+```sh
+python -m pip install git+https://github.com/grk-1/linkage-lab.git
+```
+
+For the supplied examples and tests, clone the repository and run from its root:
 
 ```sh
 python -m pip install .
@@ -102,4 +108,4 @@ The flagship continuation and SciPy comparisons require the optional dependencie
 
 ## Citation and terms
 
-Cite Eren Ercan, *Linkage Lab*, version 0.6.0, computer software, 2026. Include the method, input, version and seed used in an experiment. [CITATION.cff](CITATION.cff) contains the machine-readable record. [Provenance](PROVENANCE.md) lists the mathematical sources and dependency terms. No project licence has been selected. No public release identifier has been assigned.
+Cite Eren Ercan, *Linkage Lab*, version 0.6.0, computer software, 2026. Include the method, input, version and seed used in an experiment. [CITATION.cff](CITATION.cff) contains the machine-readable record. [Provenance](PROVENANCE.md) lists the mathematical sources and dependency terms. The software, original examples and documentation in this repository are available under the [MIT licence](LICENSE). Dependency and upstream data terms remain separate; see [PROVENANCE.md](PROVENANCE.md). Research results are presented with their stated assumptions and reproducible checks, not as hardware validation.

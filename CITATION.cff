@@ -3,6 +3,8 @@ message: "Please cite the software version used and identify the method and benc
 type: software
 title: "Linkage Lab"
 version: "0.6.0"
+license: MIT
+repository-code: "https://github.com/grk-1/linkage-lab"
 authors:
   - family-names: "Ercan"
     given-names: "Eren"

@@ -8,9 +8,16 @@ version = "0.6.0"
 authors = [{name="Eren Ercan"}]
 description = "System identification, inverse spectra, constrained mechanics and signed tensor contractions"
 readme = "README.md"
+license = {file = "LICENSE"}
+
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.23"]
 keywords = ["inverse problems", "mechanics", "spectral graph theory", "rigidity", "sampling"]
+
+[project.urls]
+Repository = "https://github.com/grk-1/linkage-lab"
+Issues = "https://github.com/grk-1/linkage-lab/issues"
+Website = "https://erenercan.org"
 
 [project.optional-dependencies]
 bench = ["scipy>=1.10"]

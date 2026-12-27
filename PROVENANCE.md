@@ -1,6 +1,6 @@
 # Methods, dependencies and rights
 
-Linkage Lab 0.6.0 is a source distribution by Eren Ercan. No licence has been selected for the project code, examples or documentation. This package contains no grant of an open-source licence. Dependency licences apply to the respective upstream packages. No copying terms for Linkage Lab are implied by those licences.
+Linkage Lab 0.6.0 is a source distribution by Eren Ercan. The original project code, examples and documentation are released under the [MIT licence](LICENSE). Dependency licences and the terms of upstream datasets apply separately to their respective packages and data. Cited manuscripts retain their own publication terms.
 
 ## Dependencies
 
